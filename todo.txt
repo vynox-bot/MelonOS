@@ -1,0 +1,58 @@
+====================== PRIORITY (daily-driver blockers) ======================
+
+Preemptive multitasking (PIT/APIC scheduler — DONE — round-robin via PIT IRQ0; kernel + user tasks co-scheduled; UI stays responsive while ELFs run)
+Higher resolution (enumerate VESA/VBE modes or UEFI GOP to get past 800×600)
+Crash isolation / user-mode processes (DONE — ring-3 via IRET, SYSCALL/SYSRET, per-process kernel stack)
+ELF loader (DONE — static ELF64, VFS-backed; see kernel/core/elf.c and userspace/)
+Improved browser (real HTTP/1.1 + basic HTML rendering so it can load actual sites)
+Alt+Tab window switching
+NTP time sync (RTC drifts; clock is wrong after reboot without it)
+Task manager with kill-app (one stuck app shouldn't require a full reboot)
+Better / scalable font (8×16 bitmap is hard to read at higher resolutions)
+
+======================
+
+OS / Kernel:
+
+Clipboard (copy/paste between apps)
+Screensaver (idle timeout → animation)
+Multiple desktops / virtual workspaces
+Wallpaper support (load a PPM from disk)
+
+Ease of Use:
+
+Ease of Use (Development Workspace):
+Change makefile to not build all files in userspace/apps (C files), but rather build all files in userspace/ that end with .c (C Files) so when making a userspace script you dont have to put include "../syscall.h" just include "syscall.h" 
+
+Apps:
+
+Image viewer (for PPM files already on disk)
+A simple paint app (draw with mouse)
+Calender in taskbar
+
+MelonScript / pkg system:
+
+Version pinning in import
+A http.ms standard library (wraps the kernel's HTTP stack)
+
+
+Networking:
+
+A simple IRC or chat client
+A proper HTTP/1.1 parser so the browser app can display more sites
+
+
+Polish:
+
+Sound effects for window open/close
+
+Small:
+
+MelonScript debugger in the REPL (step through, inspect variables)
+A simple spreadsheet app (MelonFS .csv files)
+Password-protect the boot with a login screen before the desktop (bigger -> Full User/s System)
+
+(fix needed):
+Terminal doesnt reset when opening a new one
+
+======================

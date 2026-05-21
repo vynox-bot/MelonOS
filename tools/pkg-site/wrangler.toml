@@ -1,0 +1,25 @@
+name                   = "melonos-pkg-registry"
+compatibility_date     = "2024-11-01"
+pages_build_output_dir = "public"
+
+# ── Deploy ──────────────────────────────────────────────────────────────────
+# 1. Install Wrangler:   npm i -g wrangler
+# 2. Login:              wrangler login
+# 3. Set secrets (run these once — they are stored encrypted in Cloudflare):
+#
+#      wrangler pages secret put SUPABASE_SERVICE_KEY --project-name melonos-pkg-registry
+#      wrangler pages secret put SUPABASE_ANON_KEY    --project-name melonos-pkg-registry
+#
+#    Or set them in: Cloudflare Dashboard → Pages → melonos-pkg-registry
+#                    → Settings → Environment variables
+#
+# 4. Deploy:             wrangler pages deploy public --project-name melonos-pkg-registry
+#
+# ── Rate limiting (recommended) ─────────────────────────────────────────────
+# In the Cloudflare dashboard, add a Rate Limiting rule:
+#   Cloudflare dashboard → your domain / Pages project → Security → WAF → Rate limiting
+#   Expression:  (http.request.uri.path eq "/api/packages" and http.request.method eq "POST")
+#   Rate:        5 requests per 60 seconds per IP
+#   Action:      Block (429)
+#
+# This prevents automated spam submissions without any code changes.

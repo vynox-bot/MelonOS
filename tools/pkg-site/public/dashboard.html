@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; connect-src 'self' https://wapjzsofpgzatnovqyyf.supabase.co; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data:">
+  <title>Dashboard &mdash; MelonOS Package Registry</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #060e06; --surface: #0d160d; --surface2: #111a11; --border: #1a2e1a;
+      --accent: #22dd22; --accent2: #289b28; --text: #cccccc; --dim: #5a7a5a;
+      --err: #dd4444; --warn: #ddaa22; --ok: #22cc22;
+    }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* header */
+    header { background: var(--surface); border-bottom: 2px solid var(--accent2); padding: 0 2rem; display: flex; align-items: center; gap: 1rem; height: 54px; }
+    .logo { font-family: monospace; font-size: 1.25rem; font-weight: bold; color: var(--accent); letter-spacing: 2px; text-decoration: none; }
+    .logo span { color: var(--dim); font-size: 0.85rem; font-weight: normal; letter-spacing: 0; margin-left: 6px; }
+    .nav-pill { font-size: 0.78rem; color: var(--dim); padding: 0.25rem 0.7rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; transition: border-color 0.12s, color 0.12s; }
+    .nav-pill:hover { border-color: var(--accent2); color: var(--text); }
+    .page-label { font-size: 0.78rem; color: var(--accent); font-family: monospace; letter-spacing: 1px; text-transform: uppercase; flex: 1; }
+    .header-auth { display: flex; align-items: center; gap: 0.6rem; }
+    .btn-sm { background: none; border: 1px solid var(--border); border-radius: 4px; color: var(--dim); padding: 0.3rem 0.75rem; font-size: 0.78rem; cursor: pointer; transition: border-color 0.12s, color 0.12s; white-space: nowrap; text-decoration: none; display: inline-block; }
+    .btn-sm:hover { border-color: var(--accent2); color: var(--text); }
+    .btn-sm.danger { border-color: #5a1a1a; color: var(--err); }
+    .btn-sm.danger:hover { background: var(--err); color: #000; }
+    .user-email { font-size: 0.78rem; color: var(--dim); font-family: monospace; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* main */
+    main { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+
+    /* gate */
+    .gate { text-align: center; padding: 5rem 2rem; }
+    .gate-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .gate-title { font-size: 1.2rem; color: var(--text); margin-bottom: 0.5rem; }
+    .gate-sub { color: var(--dim); font-size: 0.88rem; margin-bottom: 1.5rem; }
+    .gate-btn { display: inline-block; background: var(--accent2); color: #000; font-weight: bold; padding: 0.6rem 1.5rem; border-radius: 4px; text-decoration: none; font-size: 0.9rem; }
+    .gate-btn:hover { background: var(--accent); }
+
+    /* dash header */
+    .dash-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; }
+    .dash-title { font-size: 1.5rem; color: var(--text); font-weight: bold; margin-bottom: 0.25rem; }
+    .dash-sub { color: var(--dim); font-size: 0.85rem; }
+    .publish-btn { display: inline-block; background: var(--accent2); color: #000; font-weight: bold; padding: 0.55rem 1.2rem; border-radius: 4px; text-decoration: none; font-size: 0.85rem; border: none; cursor: pointer; }
+    .publish-btn:hover { background: var(--accent); }
+
+    /* stats bar */
+    .stats-bar { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem 1.25rem; min-width: 110px; }
+    .stat-val { font-size: 1.6rem; font-family: monospace; font-weight: bold; color: var(--accent); }
+    .stat-label { font-size: 0.72rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 0.1rem; }
+
+    /* package cards */
+    .pkg-grid { display: flex; flex-direction: column; gap: 0.75rem; }
+    .pkg-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow: hidden;
+      transition: border-color 0.12s;
+    }
+    .pkg-card:hover { border-color: var(--accent2); }
+    .pkg-card-header { padding: 1rem 1.2rem 0.6rem; display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
+    .pkg-name-link { font-family: monospace; font-size: 1.05rem; font-weight: bold; color: var(--accent); text-decoration: none; }
+    .pkg-name-link:hover { text-decoration: underline; }
+    .pkg-ver { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 1px 8px; font-size: 0.7rem; font-family: monospace; color: var(--dim); }
+    .pkg-desc { color: var(--text); font-size: 0.85rem; flex: 1; min-width: 120px; }
+    .pkg-card-body { padding: 0 1.2rem 0.6rem; }
+    .pkg-install { font-family: monospace; font-size: 0.78rem; color: var(--dim); background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 0.35rem 0.7rem; display: inline-block; margin-bottom: 0.5rem; cursor: pointer; transition: border-color 0.12s, color 0.12s; }
+    .pkg-install:hover { border-color: var(--accent2); color: var(--accent); }
+    .pkg-card-footer { padding: 0.6rem 1.2rem; background: var(--surface2); border-top: 1px solid var(--border); display: flex; gap: 0.5rem; align-items: center; }
+    .pkg-card-footer .spacer { flex: 1; }
+    .view-btn { font-size: 0.76rem; color: var(--accent); text-decoration: none; font-family: monospace; }
+    .view-btn:hover { text-decoration: underline; }
+
+    /* form / modal */
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 100; align-items: center; justify-content: center; }
+    .modal-bg.open { display: flex; }
+    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; width: 560px; max-width: 95vw; max-height: 90vh; overflow-y: auto; position: relative; }
+    .modal-title { font-size: 1rem; color: var(--accent); margin-bottom: 1rem; font-weight: bold; }
+    .modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: var(--dim); font-size: 1.2rem; cursor: pointer; }
+    .modal-close:hover { color: var(--text); }
+    .form-row { margin-bottom: 0.85rem; }
+    label { display: block; font-size: 0.72rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.28rem; }
+    input[type=text], textarea { background: var(--surface2); border: 1px solid var(--border); border-radius: 4px; color: var(--text); padding: 0.42rem 0.7rem; font-size: 0.88rem; font-family: inherit; width: 100%; outline: none; transition: border-color 0.12s; }
+    input:focus, textarea:focus { border-color: var(--accent2); }
+    textarea.code { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; font-size: 0.8rem; resize: vertical; min-height: 200px; }
+    .alert { padding: 0.55rem 0.85rem; border-radius: 4px; font-size: 0.83rem; margin-bottom: 0.75rem; display: none; }
+    .alert.err  { background: #2a0808; border: 1px solid var(--err);  color: #ff8888; display: block; }
+    .alert.ok   { background: #082808; border: 1px solid var(--ok);   color: var(--ok); display: block; }
+    .btn { width: 100%; padding: 0.6rem; background: var(--accent2); color: #000; border: none; border-radius: 4px; font-size: 0.88rem; font-weight: bold; cursor: pointer; transition: background 0.12s; }
+    .btn:hover { background: var(--accent); }
+    .btn:disabled { background: var(--border); color: var(--dim); cursor: not-allowed; }
+    .inline-row { display: flex; gap: 0.75rem; }
+    .inline-row .form-row { flex: 1; }
+    .code-loading { color: var(--dim); font-size: 0.82rem; font-style: italic; padding: 0.5rem 0; }
+    .empty-state { text-align: center; padding: 4rem 2rem; color: var(--dim); }
+    .empty-state a { color: var(--accent); text-decoration: underline; cursor: pointer; }
+    .loading { color: var(--dim); font-size: 0.85rem; font-style: italic; }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="/" class="logo">MELON<span>/ pkg</span></a>
+  <a href="/" class="nav-pill">&#x2190; Registry</a>
+  <span class="page-label">Dashboard</span>
+  <div class="header-auth" id="header-auth"></div>
+</header>
+
+<main id="main">
+  <!-- Gate: not signed in -->
+  <div id="auth-gate" class="gate" style="display:none">
+    <div class="gate-icon">&#x1F512;</div>
+    <div class="gate-title">Sign in required</div>
+    <div class="gate-sub">You need an account to access the dashboard.</div>
+    <a href="/" class="gate-btn">Go to Registry &rarr;</a>
+  </div>
+
+  <!-- Dashboard content -->
+  <div id="dash-content" style="display:none">
+    <div class="dash-top">
+      <div>
+        <div class="dash-title">My Libraries</div>
+        <div class="dash-sub" id="dash-sub">Loading...</div>
+      </div>
+      <a href="/" class="publish-btn">+ Publish New Library</a>
+    </div>
+
+    <div class="stats-bar" id="stats-bar"></div>
+
+    <div class="pkg-grid" id="pkg-grid">
+      <div class="loading">Loading your libraries...</div>
+    </div>
+  </div>
+</main>
+
+<!-- Edit Modal -->
+<div class="modal-bg" id="edit-modal">
+  <div class="modal">
+    <button class="modal-close" id="edit-close">&times;</button>
+    <div class="modal-title">Edit &mdash; <span id="edit-pkg-name" style="font-family:monospace"></span></div>
+    <div class="alert" id="edit-alert"></div>
+    <form id="edit-form" novalidate>
+      <div class="inline-row">
+        <div class="form-row">
+          <label for="e-ver">Version</label>
+          <input type="text" id="e-ver" placeholder="1.0" maxlength="12">
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="e-desc">Description</label>
+        <input type="text" id="e-desc" placeholder="One-line description" maxlength="200">
+      </div>
+      <div class="form-row">
+        <label>Code <span style="color:var(--dim);text-transform:none;letter-spacing:0;font-size:0.68rem">&mdash; editing live source</span></label>
+        <div class="code-loading" id="code-loading">Fetching current code&hellip;</div>
+        <textarea class="code" id="e-code" rows="14" style="display:none"></textarea>
+      </div>
+      <button type="submit" class="btn" id="edit-submit">Save Changes</button>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+'use strict';
+const SUPABASE_URL  = 'https://wapjzsofpgzatnovqyyf.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndhcGp6c29mcGd6YXRub3ZxeXlmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgwNzI4NTEsImV4cCI6MjA5MzY0ODg1MX0.M91Kv_iBW0WybkMWvga-pzHm6acfhB2JcESjd-swE_Y';
+const STORAGE_BASE  = SUPABASE_URL + '/storage/v1/object/public/melonscript-libs';
+const VER_RE        = /^[0-9]{1,4}\.[0-9]{1,4}(\.[0-9]{1,4})?$/;
+
+const supa = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+let currentUser = null;
+let myPackages  = [];
+let editingPkg  = null;
+
+async function getToken() {
+    var s = await supa.auth.getSession();
+    return (s.data && s.data.session) ? s.data.session.access_token : null;
+}
+
+function updateHeader() {
+    var ha = document.getElementById('header-auth');
+    ha.innerHTML = '';
+    if (!currentUser) return;
+    var displayName = (currentUser.user_metadata && currentUser.user_metadata.username)
+        ? currentUser.user_metadata.username : currentUser.email;
+    var name = document.createElement('span');
+    name.className = 'user-email';
+    name.title = currentUser.email;
+    name.textContent = displayName;
+    var so = document.createElement('button');
+    so.className = 'btn-sm';
+    so.textContent = 'Sign Out';
+    so.addEventListener('click', function() { supa.auth.signOut(); });
+    ha.appendChild(name);
+    ha.appendChild(so);
+}
+
+supa.auth.onAuthStateChange(function(event, session) {
+    if (event === 'SIGNED_OUT') { window.location.href = '/'; }
+});
+
+async function loadMyPackages() {
+    try {
+        var r = await fetch('/api/packages');
+        var all = r.ok ? await r.json() : [];
+        myPackages = all.filter(function(p) { return p.owner_id === currentUser.id; });
+    } catch(e) { myPackages = []; }
+    renderStats();
+    renderPackages();
+}
+
+function renderStats() {
+    var bar = document.getElementById('stats-bar');
+    bar.innerHTML = '';
+    var totalVersions = myPackages.reduce(function(acc, p) {
+        return acc + (p.version ? parseFloat(p.version) || 0 : 0);
+    }, 0);
+    bar.appendChild(statCard(myPackages.length, 'Libraries'));
+
+    var sub = document.getElementById('dash-sub');
+    sub.textContent = myPackages.length === 1 ? '1 library published' : myPackages.length + ' libraries published';
+}
+
+function statCard(val, label) {
+    var card = document.createElement('div');
+    card.className = 'stat-card';
+    var v = document.createElement('div'); v.className = 'stat-val'; v.textContent = val;
+    var l = document.createElement('div'); l.className = 'stat-label'; l.textContent = label;
+    card.appendChild(v); card.appendChild(l);
+    return card;
+}
+
+function renderPackages() {
+    var grid = document.getElementById('pkg-grid');
+    grid.innerHTML = '';
+
+    if (!myPackages.length) {
+        grid.innerHTML = '<div class="empty-state">No libraries yet.<br><br><a href="/">Publish your first one &rarr;</a></div>';
+        return;
+    }
+
+    myPackages.forEach(function(pkg) {
+        var card = document.createElement('div');
+        card.className = 'pkg-card';
+
+        var header = document.createElement('div');
+        header.className = 'pkg-card-header';
+
+        var nameLink = document.createElement('a');
+        nameLink.href = '/package.html?name=' + encodeURIComponent(pkg.name);
+        nameLink.className = 'pkg-name-link';
+        nameLink.textContent = pkg.name;
+
+        var ver = document.createElement('span');
+        ver.className = 'pkg-ver';
+        ver.textContent = 'v' + (pkg.version || '?');
+
+        var desc = document.createElement('span');
+        desc.className = 'pkg-desc';
+        desc.textContent = pkg.description || '';
+
+        header.appendChild(nameLink);
+        header.appendChild(ver);
+        header.appendChild(desc);
+
+        var body = document.createElement('div');
+        body.className = 'pkg-card-body';
+
+        var install = document.createElement('span');
+        install.className = 'pkg-install';
+        install.textContent = 'pkg install ' + pkg.name;
+        (function(n, el) {
+            el.addEventListener('click', function() {
+                navigator.clipboard.writeText('pkg install ' + n).then(function() {
+                    el.textContent = 'Copied!';
+                    setTimeout(function() { el.textContent = 'pkg install ' + n; }, 1500);
+                });
+            });
+        })(pkg.name, install);
+        body.appendChild(install);
+
+        var footer = document.createElement('div');
+        footer.className = 'pkg-card-footer';
+
+        var viewLink = document.createElement('a');
+        viewLink.href = '/package.html?name=' + encodeURIComponent(pkg.name);
+        viewLink.className = 'view-btn';
+        viewLink.textContent = 'View page \u2192';
+
+        var spacer = document.createElement('span');
+        spacer.className = 'spacer';
+
+        var editBtn = document.createElement('button');
+        editBtn.className = 'btn-sm';
+        editBtn.textContent = 'Edit';
+        (function(p) { editBtn.addEventListener('click', function() { openEditModal(p); }); })(pkg);
+
+        var delBtn = document.createElement('button');
+        delBtn.className = 'btn-sm danger';
+        delBtn.textContent = 'Delete';
+        (function(p) { delBtn.addEventListener('click', function() { confirmDelete(p); }); })(pkg);
+
+        footer.appendChild(viewLink);
+        footer.appendChild(spacer);
+        footer.appendChild(editBtn);
+        footer.appendChild(delBtn);
+
+        card.appendChild(header);
+        card.appendChild(body);
+        card.appendChild(footer);
+        grid.appendChild(card);
+    });
+}
+
+/* edit */
+async function openEditModal(pkg) {
+    editingPkg = pkg;
+    document.getElementById('edit-pkg-name').textContent = pkg.name;
+    document.getElementById('e-ver').value  = pkg.version || '';
+    document.getElementById('e-desc').value = pkg.description || '';
+    document.getElementById('e-code').style.display = 'none';
+    document.getElementById('e-code').value = '';
+    var codeLoading = document.getElementById('code-loading');
+    codeLoading.style.display = '';
+    codeLoading.textContent = 'Fetching current code\u2026';
+    hideAlert('edit-alert');
+    document.getElementById('edit-modal').classList.add('open');
+
+    try {
+        var r = await fetch(STORAGE_BASE + '/' + encodeURIComponent(pkg.name + '.ms'));
+        if (r.ok) {
+            document.getElementById('e-code').value = await r.text();
+            codeLoading.style.display = 'none';
+            document.getElementById('e-code').style.display = '';
+        } else {
+            codeLoading.textContent = 'Could not load code. You can still update the other fields.';
+        }
+    } catch(e) {
+        codeLoading.textContent = 'Network error loading code.';
+    }
+}
+
+document.getElementById('edit-close').addEventListener('click', function() { closeModal('edit-modal'); });
+
+document.getElementById('edit-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    hideAlert('edit-alert');
+
+    var version = document.getElementById('e-ver').value.trim();
+    var desc    = document.getElementById('e-desc').value.trim();
+    var code    = document.getElementById('e-code').value.trim();
+
+    if (version && !VER_RE.test(version)) { showAlert('edit-alert', 'Invalid version format.', 'err'); return; }
+
+    var token = await getToken();
+    if (!token) { showAlert('edit-alert', 'Session expired. Please sign in again.', 'err'); return; }
+
+    var fd = new FormData();
+    if (version) fd.append('version', version);
+    if (desc)    fd.append('description', desc);
+    if (code)    fd.append('code', code);
+
+    var btn = document.getElementById('edit-submit');
+    btn.disabled = true; btn.textContent = 'Saving\u2026';
+
+    try {
+        var r = await fetch('/api/packages/' + encodeURIComponent(editingPkg.name), {
+            method: 'PUT', body: fd,
+            headers: { 'Authorization': 'Bearer ' + token },
+        });
+        var data = await r.json();
+        if (r.ok) {
+            closeModal('edit-modal');
+            await loadMyPackages();
+        } else {
+            showAlert('edit-alert', data.error || 'Update failed.', 'err');
+        }
+    } catch(e) { showAlert('edit-alert', 'Network error.', 'err'); }
+    finally { btn.disabled = false; btn.textContent = 'Save Changes'; }
+});
+
+/* delete */
+async function confirmDelete(pkg) {
+    if (!confirm('Delete "' + pkg.name + '"? This removes the file and cannot be undone.')) return;
+
+    var token = await getToken();
+    if (!token) { alert('Session expired.'); return; }
+
+    try {
+        var r = await fetch('/api/packages/' + encodeURIComponent(pkg.name), {
+            method: 'DELETE',
+            headers: { 'Authorization': 'Bearer ' + token },
+        });
+        if (r.ok) { await loadMyPackages(); }
+        else { var d = await r.json(); alert(d.error || 'Delete failed.'); }
+    } catch(e) { alert('Network error.'); }
+}
+
+/* utils */
+function showAlert(id, msg, type) { var a = document.getElementById(id); a.textContent = msg; a.className = 'alert ' + type; }
+function hideAlert(id) { document.getElementById(id).className = 'alert'; }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-bg').forEach(function(bg) {
+    bg.addEventListener('click', function(e) { if (e.target === bg) bg.classList.remove('open'); });
+});
+
+/* init */
+(async function() {
+    var s = await supa.auth.getSession();
+    if (!s.data || !s.data.session) {
+        document.getElementById('auth-gate').style.display = '';
+        return;
+    }
+    currentUser = s.data.session.user;
+    updateHeader();
+    document.getElementById('dash-content').style.display = '';
+    await loadMyPackages();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+MelonOS
+Version 0.1
+
+A bare-metal x86-64 operating system.
+Built with NASM, GCC, and a custom bootloader.
+
+Files are loaded from MelonFS on disk at boot.

@@ -1,0 +1,19 @@
+# Build artifacts
+build/
+*.o
+*.bin
+
+# Disk images / VM artifacts
+melon.img
+melon.vmdk
+melon.iso
+
+# Accidental directory from `mkdir -p`
+-p/
+
+# WAD files — large game data; download Freedoom or provide your own
+assets/fs/wads/*.wad
+assets/wads/*.wad
+
+# AI development briefing — personal dev environment info
+recovery_prompt.txt

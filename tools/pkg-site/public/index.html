@@ -1,0 +1,707 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; connect-src 'self' https://wapjzsofpgzatnovqyyf.supabase.co; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data:">
+  <title>MelonOS Package Registry</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #060e06;
+      --surface:  #0d160d;
+      --surface2: #111a11;
+      --border:   #1a2e1a;
+      --accent:   #22dd22;
+      --accent2:  #289b28;
+      --text:     #cccccc;
+      --dim:      #5a7a5a;
+      --err:      #dd4444;
+      --warn:     #ddaa22;
+      --ok:       #22cc22;
+    }
+
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* header */
+    header {
+      background: var(--surface); border-bottom: 2px solid var(--accent2);
+      padding: 0 2rem; display: flex; align-items: center; gap: 1rem; height: 54px;
+    }
+    .logo { font-family: monospace; font-size: 1.25rem; font-weight: bold; color: var(--accent); letter-spacing: 2px; }
+    .logo span { color: var(--dim); font-size: 0.85rem; font-weight: normal; letter-spacing: 0; margin-left: 6px; }
+    .header-sub { font-size: 0.78rem; color: var(--dim); flex: 1; }
+
+    /* auth area */
+    .header-auth { display: flex; align-items: center; gap: 0.6rem; }
+    .btn-sm {
+      background: none; border: 1px solid var(--border); border-radius: 4px;
+      color: var(--dim); padding: 0.3rem 0.75rem; font-size: 0.78rem; cursor: pointer;
+      transition: border-color 0.12s, color 0.12s; white-space: nowrap;
+    }
+    .btn-sm:hover { border-color: var(--accent2); color: var(--text); }
+    .btn-sm.primary { border-color: var(--accent2); color: var(--accent); }
+    .btn-sm.primary:hover { background: var(--accent2); color: #000; }
+    .btn-sm.danger { border-color: #5a1a1a; color: var(--err); }
+    .btn-sm.danger:hover { background: var(--err); color: #000; }
+    .user-email { font-size: 0.78rem; color: var(--dim); font-family: monospace; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* layout */
+    .main { display: grid; grid-template-columns: 1fr 390px; gap: 1.5rem; padding: 1.5rem 2rem; max-width: 1300px; margin: 0 auto; }
+    @media (max-width: 860px) { .main { grid-template-columns: 1fr; } }
+
+    /* panel */
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+    .panel-header {
+      padding: 0.65rem 1rem; background: var(--surface2); border-bottom: 1px solid var(--border);
+      font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--dim);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .panel-header strong { color: var(--accent); }
+    .panel-body { padding: 1rem; }
+
+    /* search */
+    .search-row { margin-bottom: 0.9rem; }
+    .search-row input {
+      background: var(--surface2); border: 1px solid var(--border); border-radius: 4px;
+      color: var(--text); padding: 0.45rem 0.75rem; font-size: 0.9rem; font-family: inherit; width: 100%; outline: none;
+    }
+    .search-row input:focus { border-color: var(--accent2); }
+
+    /* package cards */
+    .pkg-list { display: flex; flex-direction: column; gap: 0.5rem; min-height: 120px; }
+    .pkg-card {
+      background: var(--surface2); border: 1px solid var(--border); border-radius: 4px;
+      padding: 0.6rem 0.9rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem;
+    }
+    .pkg-card.mine { border-color: #1e3a1e; }
+    .pkg-name { font-family: monospace; color: var(--accent); font-size: 0.95rem; font-weight: bold; }
+    .pkg-ver  { color: var(--dim); font-size: 0.72rem; font-family: monospace; }
+    .pkg-desc { color: var(--text); font-size: 0.83rem; flex: 1; min-width: 100px; }
+    .pkg-actions { display: flex; gap: 0.35rem; margin-left: auto; }
+    .pkg-cmd {
+      font-family: monospace; font-size: 0.72rem; color: var(--dim);
+      background: var(--bg); padding: 2px 7px; border-radius: 3px;
+      border: 1px solid var(--border); cursor: pointer; white-space: nowrap;
+      transition: border-color 0.12s, color 0.12s;
+    }
+    .pkg-cmd:hover { border-color: var(--accent2); color: var(--accent); }
+
+    .state-msg { color: var(--dim); font-size: 0.85rem; font-style: italic; padding: 0.5rem 0; }
+    .badge { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 1px 8px; font-size: 0.7rem; font-family: monospace; color: var(--dim); }
+
+    /* form */
+    .form-row { margin-bottom: 0.85rem; }
+    label { display: block; font-size: 0.72rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.28rem; }
+    input[type=text], input[type=email], input[type=password], textarea {
+      background: var(--surface2); border: 1px solid var(--border); border-radius: 4px;
+      color: var(--text); padding: 0.42rem 0.7rem; font-size: 0.88rem; font-family: inherit;
+      width: 100%; outline: none; transition: border-color 0.12s;
+    }
+    input:focus, textarea:focus { border-color: var(--accent2); }
+    input.valid   { border-color: var(--ok); }
+    input.invalid { border-color: var(--err); }
+
+    .field-hint { font-size: 0.7rem; color: var(--dim); margin-top: 0.2rem; }
+    .field-err  { font-size: 0.7rem; color: var(--err); margin-top: 0.2rem; display: none; }
+
+    .name-wrap { position: relative; }
+    .name-wrap input { padding-right: 2rem; }
+    .name-indicator { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); font-size: 0.9rem; pointer-events: none; }
+
+    /* tabs */
+    .tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 0.7rem; }
+    .tab-btn {
+      background: none; border: none; padding: 0.42rem 0.9rem; font-size: 0.78rem; color: var(--dim);
+      cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.12s;
+    }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .tab-btn:hover  { color: var(--text); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    textarea.code { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; font-size: 0.8rem; resize: vertical; min-height: 140px; }
+
+    /* drop zone */
+    .dropzone {
+      border: 2px dashed var(--border); border-radius: 4px; padding: 1.4rem; text-align: center;
+      color: var(--dim); font-size: 0.83rem; cursor: pointer; position: relative; transition: border-color 0.12s, color 0.12s;
+    }
+    .dropzone:hover, .dropzone.over { border-color: var(--accent2); color: var(--text); }
+    .dropzone input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+    .chosen-file { font-family: monospace; color: var(--accent); font-size: 0.82rem; margin-top: 0.35rem; min-height: 1.1em; }
+
+    /* alert */
+    .alert { padding: 0.55rem 0.85rem; border-radius: 4px; font-size: 0.83rem; margin-bottom: 0.75rem; display: none; word-break: break-word; }
+    .alert.err  { background: #2a0808; border: 1px solid var(--err);  color: #ff8888; display: block; }
+    .alert.ok   { background: #082808; border: 1px solid var(--ok);   color: var(--ok);  display: block; }
+    .alert.warn { background: #2a2008; border: 1px solid var(--warn); color: var(--warn); display: block; }
+
+    /* submit button */
+    .btn {
+      width: 100%; padding: 0.6rem; background: var(--accent2); color: #000; border: none;
+      border-radius: 4px; font-size: 0.88rem; font-weight: bold; letter-spacing: 0.4px;
+      cursor: pointer; transition: background 0.12s;
+    }
+    .btn:hover    { background: var(--accent); }
+    .btn:disabled { background: var(--border); color: var(--dim); cursor: not-allowed; }
+
+    .inline-row { display: flex; gap: 0.75rem; }
+    .inline-row .form-row { flex: 1; }
+    .inline-row .form-row:first-child { flex: 2; }
+
+    /* sign-in required notice */
+    .signin-notice {
+      text-align: center; padding: 2rem 1rem; color: var(--dim); font-size: 0.85rem; line-height: 1.8;
+    }
+    .signin-notice a { color: var(--accent); cursor: pointer; text-decoration: underline; }
+
+    /* modal overlay */
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+      z-index: 100; align-items: center; justify-content: center;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: 1.5rem; width: 360px; max-width: 95vw; position: relative;
+    }
+    .modal-title { font-size: 1rem; color: var(--accent); margin-bottom: 1rem; font-weight: bold; }
+    .modal-close {
+      position: absolute; top: 1rem; right: 1rem; background: none; border: none;
+      color: var(--dim); font-size: 1.2rem; cursor: pointer; line-height: 1;
+    }
+    .modal-close:hover { color: var(--text); }
+
+    .auth-tabs { display: flex; gap: 0; margin-bottom: 1.2rem; border-bottom: 1px solid var(--border); }
+    .auth-tab { background: none; border: none; padding: 0.5rem 1rem; color: var(--dim); cursor: pointer; font-size: 0.85rem; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    .auth-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    #edit-modal .modal { width: 480px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MELON<span>/ package registry</span></div>
+  <div class="header-sub">Community MelonScript libraries &mdash; install with <code style="color:var(--accent);font-size:0.8rem">pkg install &lt;name&gt;</code></div>
+  <div class="header-auth" id="header-auth">
+    <button class="btn-sm" id="btn-signin">Sign In</button>
+    <button class="btn-sm primary" id="btn-register">Create Account</button>
+  </div>
+</header>
+
+<div class="main">
+
+  <!-- left: browse -->
+  <section class="panel">
+    <div class="panel-header">
+      <strong>Available Libraries</strong>
+      <span class="badge" id="pkg-count">...</span>
+    </div>
+    <div class="panel-body">
+      <div class="search-row">
+        <input type="text" id="search" placeholder="Search packages..." autocomplete="off" spellcheck="false">
+      </div>
+      <div class="pkg-list" id="pkg-list"><div class="state-msg">Loading...</div></div>
+    </div>
+  </section>
+
+  <!-- right: publish -->
+  <section class="panel" id="right-panel">
+    <div class="panel-header"><strong id="right-title">Publish a Library</strong></div>
+    <div class="panel-body" id="right-body">
+
+      <!-- shown when not logged in -->
+      <div class="signin-notice" id="notice-auth">
+        <div style="font-size:1.4rem;margin-bottom:0.5rem">&#x1F512;</div>
+        <div>Sign in or <a id="notice-register-link">create a free account</a><br>to publish and manage libraries.</div>
+      </div>
+
+      <!-- shown when logged in -->
+      <div id="publish-form-wrap" style="display:none">
+        <div class="alert" id="form-alert"></div>
+        <form id="upload-form" novalidate>
+
+          <div class="inline-row">
+            <div class="form-row">
+              <label for="f-name">Library name *</label>
+              <div class="name-wrap">
+                <input type="text" id="f-name" name="name" placeholder="e.g. json" maxlength="31" autocomplete="off" spellcheck="false">
+                <span class="name-indicator" id="name-ind"></span>
+              </div>
+              <div class="field-hint">Lowercase, starts with a letter, 1-31 chars.</div>
+              <div class="field-err" id="name-err">Letters, digits, underscores only.</div>
+            </div>
+            <div class="form-row">
+              <label for="f-ver">Version</label>
+              <input type="text" id="f-ver" name="version" value="1.0" placeholder="1.0" maxlength="12">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="f-desc">Description *</label>
+            <input type="text" id="f-desc" name="description" placeholder="One-line description" maxlength="200">
+          </div>
+
+          <div class="form-row">
+            <label>Code *</label>
+            <div class="tabs">
+              <button type="button" class="tab-btn active" data-tab="paste">Paste code</button>
+              <button type="button" class="tab-btn" data-tab="file">Upload .ms file</button>
+            </div>
+            <div class="tab-pane active" id="tab-paste">
+              <textarea class="code" id="f-code" name="code" rows="8"
+                        placeholder="# mylib.ms&#10;fn my_function(x)&#10;  return x&#10;end"></textarea>
+            </div>
+            <div class="tab-pane" id="tab-file">
+              <div class="dropzone" id="dropzone">
+                <div>Drop your <strong>.ms</strong> file here, or click to browse</div>
+                <div class="chosen-file" id="chosen-file"></div>
+                <input type="file" id="f-file" name="file" accept=".ms,.txt">
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn" id="submit-btn">Publish Library</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- auth modal -->
+<div class="modal-bg" id="auth-modal">
+  <div class="modal">
+    <button class="modal-close" id="auth-close">&times;</button>
+    <div class="modal-title">Account</div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-auth="login">Sign In</button>
+      <button class="auth-tab" data-auth="register">Create Account</button>
+    </div>
+    <div class="alert" id="auth-alert"></div>
+    <form id="auth-form" novalidate>
+      <div class="form-row" id="username-row" style="display:none">
+        <label for="auth-username">Username</label>
+        <input type="text" id="auth-username" autocomplete="username" maxlength="30" placeholder="e.g. alice">
+        <div class="field-hint">Letters, digits, underscores. Shown on your packages.</div>
+      </div>
+      <div class="form-row">
+        <label for="auth-email">Email</label>
+        <input type="email" id="auth-email" autocomplete="email" required>
+      </div>
+      <div class="form-row">
+        <label for="auth-password">Password</label>
+        <input type="password" id="auth-password" autocomplete="current-password" required minlength="6">
+      </div>
+      <button type="submit" class="btn" id="auth-submit">Sign In</button>
+    </form>
+  </div>
+</div>
+
+<!-- edit modal -->
+<div class="modal-bg" id="edit-modal">
+  <div class="modal">
+    <button class="modal-close" id="edit-close">&times;</button>
+    <div class="modal-title">Edit <span id="edit-pkg-name" style="font-family:monospace"></span></div>
+    <div class="alert" id="edit-alert"></div>
+    <form id="edit-form" novalidate>
+      <div class="form-row">
+        <label for="e-ver">Version</label>
+        <input type="text" id="e-ver" placeholder="1.0" maxlength="12">
+      </div>
+      <div class="form-row">
+        <label for="e-desc">Description</label>
+        <input type="text" id="e-desc" placeholder="One-line description" maxlength="200">
+      </div>
+      <div class="form-row">
+        <label for="e-code">New code (leave blank to keep existing)</label>
+        <textarea class="code" id="e-code" rows="8" placeholder="# Paste updated code here, or leave blank"></textarea>
+      </div>
+      <button type="submit" class="btn" id="edit-submit">Save Changes</button>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+'use strict';
+
+const SUPABASE_URL  = 'https://wapjzsofpgzatnovqyyf.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndhcGp6c29mcGd6YXRub3ZxeXlmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgwNzI4NTEsImV4cCI6MjA5MzY0ODg1MX0.M91Kv_iBW0WybkMWvga-pzHm6acfhB2JcESjd-swE_Y';
+const NAME_RE = /^[a-z][a-z0-9_]{0,30}$/;
+const VER_RE  = /^[0-9]{1,4}\.[0-9]{1,4}(\.[0-9]{1,4})?$/;
+
+const supa = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+
+let currentUser = null;
+let allPackages = [];
+let editingName = null;
+
+async function getToken() {
+    const { data } = await supa.auth.getSession();
+    return data && data.session ? data.session.access_token : null;
+}
+
+function updateAuthUI(session) {
+    currentUser = session ? session.user : null;
+    const ha = document.getElementById('header-auth');
+    ha.innerHTML = '';
+
+    if (currentUser) {
+        const displayName = (currentUser.user_metadata && currentUser.user_metadata.username)
+            ? currentUser.user_metadata.username
+            : currentUser.email;
+        const email = document.createElement('span');
+        email.className = 'user-email';
+        email.title = currentUser.email;
+        email.textContent = displayName;
+        const signout = document.createElement('button');
+        signout.className = 'btn-sm';
+        signout.textContent = 'Sign Out';
+        signout.addEventListener('click', function() { supa.auth.signOut(); });
+        const dashLink = document.createElement('a');
+        dashLink.href = '/dashboard.html';
+        dashLink.className = 'btn-sm primary';
+        dashLink.textContent = 'Dashboard';
+        ha.appendChild(email);
+        ha.appendChild(dashLink);
+        ha.appendChild(signout);
+        document.getElementById('notice-auth').style.display = 'none';
+        document.getElementById('publish-form-wrap').style.display = 'block';
+    } else {
+        const si = document.createElement('button');
+        si.className = 'btn-sm';
+        si.textContent = 'Sign In';
+        si.addEventListener('click', function() { openAuthModal('login'); });
+        const reg = document.createElement('button');
+        reg.className = 'btn-sm primary';
+        reg.textContent = 'Create Account';
+        reg.addEventListener('click', function() { openAuthModal('register'); });
+        ha.appendChild(si);
+        ha.appendChild(reg);
+        document.getElementById('notice-auth').style.display = '';
+        document.getElementById('publish-form-wrap').style.display = 'none';
+    }
+    renderPackages(document.getElementById('search').value.trim());
+}
+
+supa.auth.onAuthStateChange(function(event, session) {
+    updateAuthUI(session);
+    if (event === 'SIGNED_IN') closeModal('auth-modal');
+});
+
+async function loadPackages() {
+    try {
+        var r = await fetch('/api/packages');
+        allPackages = r.ok ? await r.json() : [];
+    } catch(e) { allPackages = []; }
+    document.getElementById('pkg-count').textContent = allPackages.length;
+    renderPackages(document.getElementById('search').value.trim());
+}
+
+function renderPackages(query) {
+    var list = document.getElementById('pkg-list');
+    var q = query.toLowerCase();
+    var shown = q
+        ? allPackages.filter(function(p) { return p.name.indexOf(q) !== -1 || (p.description||'').toLowerCase().indexOf(q) !== -1; })
+        : allPackages;
+
+    list.innerHTML = '';
+    if (!shown.length) {
+        var msg = document.createElement('div');
+        msg.className = 'state-msg';
+        msg.textContent = q ? 'No packages match your search.' : 'No packages yet -- be the first!';
+        list.appendChild(msg);
+        return;
+    }
+
+    shown.forEach(function(pkg) {
+        var isOwner = currentUser && pkg.owner_id === currentUser.id;
+        var card = document.createElement('div');
+        card.className = 'pkg-card' + (isOwner ? ' mine' : '');
+
+        var name = document.createElement('a');
+        name.href = '/package.html?name=' + encodeURIComponent(pkg.name);
+        name.className = 'pkg-name';
+        name.textContent = pkg.name;
+        name.style.textDecoration = 'none';
+        var ver  = el('span', 'pkg-ver',  'v' + (pkg.version || '?'));
+        var desc = el('span', 'pkg-desc', pkg.description || '');
+
+        var actions = document.createElement('div');
+        actions.className = 'pkg-actions';
+
+        var copyBtn = document.createElement('button');
+        copyBtn.className = 'pkg-cmd';
+        copyBtn.title = 'Copy install command';
+        copyBtn.textContent = 'pkg install ' + pkg.name;
+        (function(n, b) {
+            b.addEventListener('click', function() {
+                navigator.clipboard.writeText('pkg install ' + n).then(function() {
+                    b.textContent = 'Copied!';
+                    setTimeout(function() { b.textContent = 'pkg install ' + n; }, 1500);
+                });
+            });
+        })(pkg.name, copyBtn);
+        actions.appendChild(copyBtn);
+
+        if (isOwner) {
+            var editBtn = document.createElement('button');
+            editBtn.className = 'btn-sm';
+            editBtn.textContent = 'Edit';
+            (function(p) { editBtn.addEventListener('click', function() { openEditModal(p); }); })(pkg);
+            var delBtn = document.createElement('button');
+            delBtn.className = 'btn-sm danger';
+            delBtn.textContent = 'Delete';
+            (function(n) { delBtn.addEventListener('click', function() { confirmDelete(n); }); })(pkg.name);
+            actions.appendChild(editBtn);
+            actions.appendChild(delBtn);
+        }
+
+        card.appendChild(name); card.appendChild(ver); card.appendChild(desc); card.appendChild(actions);
+        list.appendChild(card);
+    });
+}
+
+document.getElementById('search').addEventListener('input', function(e) {
+    renderPackages(e.target.value.trim());
+});
+
+/* auth modal */
+var authMode = 'login';
+
+function openAuthModal(mode) {
+    authMode = mode;
+    document.querySelectorAll('.auth-tab').forEach(function(t) {
+        t.classList.toggle('active', t.dataset.auth === mode);
+    });
+    document.getElementById('auth-submit').textContent = mode === 'login' ? 'Sign In' : 'Create Account';
+    document.getElementById('auth-password').autocomplete = mode === 'login' ? 'current-password' : 'new-password';
+    document.getElementById('username-row').style.display = mode === 'register' ? '' : 'none';
+    hideAlert('auth-alert');
+    document.getElementById('auth-form').reset();
+    document.getElementById('auth-modal').classList.add('open');
+}
+
+document.querySelectorAll('.auth-tab').forEach(function(tab) {
+    tab.addEventListener('click', function() { openAuthModal(tab.dataset.auth); });
+});
+document.getElementById('auth-close').addEventListener('click', function() { closeModal('auth-modal'); });
+
+document.getElementById('notice-register-link').addEventListener('click', function() { openAuthModal('register'); });
+
+document.getElementById('auth-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    hideAlert('auth-alert');
+    var email    = document.getElementById('auth-email').value.trim();
+    var password = document.getElementById('auth-password').value;
+    var username = document.getElementById('auth-username').value.trim();
+    var btn      = document.getElementById('auth-submit');
+
+    if (!email || !password) { showAlert('auth-alert', 'Email and password are required.', 'err'); return; }
+    if (password.length < 6) { showAlert('auth-alert', 'Password must be at least 6 characters.', 'err'); return; }
+    if (authMode === 'register' && !username) { showAlert('auth-alert', 'Username is required.', 'err'); return; }
+    if (authMode === 'register' && !/^[a-zA-Z0-9_]{1,30}$/.test(username)) { showAlert('auth-alert', 'Username: letters, digits and underscores only.', 'err'); return; }
+
+    btn.disabled = true; btn.textContent = '...';
+
+    try {
+        var result;
+        if (authMode === 'login') {
+            result = await supa.auth.signInWithPassword({ email: email, password: password });
+        } else {
+            result = await supa.auth.signUp({ email: email, password: password, options: { data: { username: username } } });
+        }
+
+        if (result.error) {
+            showAlert('auth-alert', result.error.message, 'err');
+        } else if (authMode === 'register' && !(result.data && result.data.session)) {
+            showAlert('auth-alert', 'Check your email for a confirmation link.', 'ok');
+        }
+    } catch(e) {
+        showAlert('auth-alert', 'Network error. Please try again.', 'err');
+    } finally {
+        btn.disabled = false;
+        btn.textContent = authMode === 'login' ? 'Sign In' : 'Create Account';
+    }
+});
+
+/* publish form */
+var nameInput = document.getElementById('f-name');
+var nameInd   = document.getElementById('name-ind');
+
+nameInput.addEventListener('input', function() {
+    var v = nameInput.value.trim();
+    if (!v) { nameInput.className = ''; nameInd.textContent = ''; document.getElementById('name-err').style.display = 'none'; return; }
+    if (NAME_RE.test(v)) {
+        nameInput.className = 'valid'; nameInd.textContent = 'OK'; nameInd.style.color = 'var(--ok)';
+        document.getElementById('name-err').style.display = 'none';
+    } else {
+        nameInput.className = 'invalid'; nameInd.textContent = 'X'; nameInd.style.color = 'var(--err)';
+        document.getElementById('name-err').style.display = 'block';
+    }
+});
+
+document.querySelectorAll('.tab-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+        document.querySelectorAll('.tab-pane').forEach(function(p) { p.classList.remove('active'); });
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    });
+});
+
+var dropzone   = document.getElementById('dropzone');
+var fileInput  = document.getElementById('f-file');
+var chosenFile = document.getElementById('chosen-file');
+fileInput.addEventListener('change', function() { chosenFile.textContent = fileInput.files[0] ? fileInput.files[0].name : ''; });
+dropzone.addEventListener('dragover',  function(e) { e.preventDefault(); dropzone.classList.add('over'); });
+dropzone.addEventListener('dragleave', function()  { dropzone.classList.remove('over'); });
+dropzone.addEventListener('drop', function(e) {
+    e.preventDefault(); dropzone.classList.remove('over');
+    var f = e.dataTransfer.files[0];
+    if (f) { var dt = new DataTransfer(); dt.items.add(f); fileInput.files = dt.files; chosenFile.textContent = f.name; }
+});
+
+document.getElementById('upload-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    hideAlert('form-alert');
+
+    var name      = nameInput.value.trim().toLowerCase();
+    var desc      = document.getElementById('f-desc').value.trim();
+    var version   = document.getElementById('f-ver').value.trim() || '1.0';
+    var code      = document.getElementById('f-code').value.trim();
+    var file      = fileInput.files[0];
+    var activeTab = document.querySelector('.tab-btn.active').dataset.tab;
+
+    if (!NAME_RE.test(name))              { showAlert('form-alert', 'Invalid library name.', 'err'); return; }
+    if (!desc)                            { showAlert('form-alert', 'Description is required.', 'err'); return; }
+    if (!VER_RE.test(version))            { showAlert('form-alert', 'Version must be like 1.0 or 2.1.3', 'err'); return; }
+    if (activeTab === 'paste' && !code)   { showAlert('form-alert', 'Paste your MelonScript code.', 'err'); return; }
+    if (activeTab === 'file'  && !file)   { showAlert('form-alert', 'Choose a .ms file.', 'err'); return; }
+
+    var token = await getToken();
+    if (!token) { showAlert('form-alert', 'You must be signed in to publish.', 'err'); return; }
+
+    var fd = new FormData();
+    fd.append('name', name); fd.append('description', desc); fd.append('version', version);
+    if (activeTab === 'file' && file) fd.append('file', file);
+    else fd.append('code', code);
+
+    var btn = document.getElementById('submit-btn');
+    btn.disabled = true; btn.textContent = 'Publishing...';
+
+    try {
+        var r = await fetch('/api/packages', {
+            method: 'POST',
+            body: fd,
+            headers: { 'Authorization': 'Bearer ' + token },
+        });
+        var data = await r.json();
+        if (r.ok) {
+            showAlert('form-alert', '"' + name + '" published! Install with: pkg install ' + name, 'ok');
+            document.getElementById('upload-form').reset();
+            nameInput.className = ''; nameInd.textContent = ''; chosenFile.textContent = '';
+            await loadPackages();
+        } else {
+            showAlert('form-alert', data.error || 'Upload failed.', 'err');
+        }
+    } catch(e) { showAlert('form-alert', 'Network error -- please try again.', 'err'); }
+    finally { btn.disabled = false; btn.textContent = 'Publish Library'; }
+});
+
+/* edit modal */
+function openEditModal(pkg) {
+    editingName = pkg.name;
+    document.getElementById('edit-pkg-name').textContent = pkg.name;
+    document.getElementById('e-ver').value  = pkg.version || '';
+    document.getElementById('e-desc').value = pkg.description || '';
+    document.getElementById('e-code').value = '';
+    hideAlert('edit-alert');
+    document.getElementById('edit-modal').classList.add('open');
+}
+
+document.getElementById('edit-close').addEventListener('click', function() { closeModal('edit-modal'); });
+
+document.getElementById('edit-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    hideAlert('edit-alert');
+
+    var version = document.getElementById('e-ver').value.trim();
+    var desc    = document.getElementById('e-desc').value.trim();
+    var code    = document.getElementById('e-code').value.trim();
+
+    if (version && !VER_RE.test(version)) { showAlert('edit-alert', 'Invalid version format.', 'err'); return; }
+
+    var token = await getToken();
+    if (!token) { showAlert('edit-alert', 'Session expired. Please sign in again.', 'err'); return; }
+
+    var fd = new FormData();
+    if (version) fd.append('version', version);
+    if (desc)    fd.append('description', desc);
+    if (code)    fd.append('code', code);
+
+    var btn = document.getElementById('edit-submit');
+    btn.disabled = true; btn.textContent = 'Saving...';
+
+    try {
+        var r = await fetch('/api/packages/' + encodeURIComponent(editingName), {
+            method: 'PUT',
+            body: fd,
+            headers: { 'Authorization': 'Bearer ' + token },
+        });
+        var data = await r.json();
+        if (r.ok) {
+            closeModal('edit-modal');
+            await loadPackages();
+        } else {
+            showAlert('edit-alert', data.error || 'Update failed.', 'err');
+        }
+    } catch(e) { showAlert('edit-alert', 'Network error.', 'err'); }
+    finally { btn.disabled = false; btn.textContent = 'Save Changes'; }
+});
+
+/* delete */
+async function confirmDelete(name) {
+    if (!confirm('Delete "' + name + '"? This cannot be undone.')) return;
+
+    var token = await getToken();
+    if (!token) { alert('Session expired. Please sign in again.'); return; }
+
+    try {
+        var r = await fetch('/api/packages/' + encodeURIComponent(name), {
+            method: 'DELETE',
+            headers: { 'Authorization': 'Bearer ' + token },
+        });
+        if (r.ok) {
+            await loadPackages();
+        } else {
+            var data = await r.json();
+            alert(data.error || 'Delete failed.');
+        }
+    } catch(e) { alert('Network error.'); }
+}
+
+/* utilities */
+function el(tag, cls, text) { var e = document.createElement(tag); e.className = cls; e.textContent = text; return e; }
+function showAlert(id, msg, type) { var a = document.getElementById(id); a.textContent = msg; a.className = 'alert ' + type; }
+function hideAlert(id) { document.getElementById(id).className = 'alert'; }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+document.querySelectorAll('.modal-bg').forEach(function(bg) {
+    bg.addEventListener('click', function(e) { if (e.target === bg) bg.classList.remove('open'); });
+});
+
+/* init */
+(async function() {
+    var s = await supa.auth.getSession();
+    updateAuthUI(s.data ? s.data.session : null);
+    await loadPackages();
+})();
+</script>
+</body>
+</html>

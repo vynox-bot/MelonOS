@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; connect-src 'self' https://wapjzsofpgzatnovqyyf.supabase.co; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data:">
+  <title id="page-title">Package &mdash; MelonOS Registry</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #060e06; --surface: #0d160d; --surface2: #111a11; --border: #1a2e1a;
+      --accent: #22dd22; --accent2: #289b28; --text: #cccccc; --dim: #5a7a5a;
+      --err: #dd4444; --ok: #22cc22;
+      --hl-kw: #66eeaa; --hl-str: #ffcc66; --hl-cmt: #557755; --hl-num: #88ccff;
+    }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* header */
+    header { background: var(--surface); border-bottom: 2px solid var(--accent2); padding: 0 2rem; display: flex; align-items: center; gap: 1rem; height: 54px; }
+    .logo { font-family: monospace; font-size: 1.25rem; font-weight: bold; color: var(--accent); letter-spacing: 2px; text-decoration: none; }
+    .logo span { color: var(--dim); font-size: 0.85rem; font-weight: normal; letter-spacing: 0; margin-left: 6px; }
+    .breadcrumb { font-size: 0.82rem; color: var(--dim); display: flex; align-items: center; gap: 0.4rem; flex: 1; }
+    .breadcrumb a { color: var(--dim); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb .sep { color: var(--border); }
+    .breadcrumb .current { color: var(--accent); font-family: monospace; }
+    .header-actions { display: flex; align-items: center; gap: 0.6rem; }
+    .btn-sm { background: none; border: 1px solid var(--border); border-radius: 4px; color: var(--dim); padding: 0.3rem 0.75rem; font-size: 0.78rem; cursor: pointer; transition: border-color 0.12s, color 0.12s; white-space: nowrap; text-decoration: none; display: inline-block; }
+    .btn-sm:hover { border-color: var(--accent2); color: var(--text); }
+    .btn-sm.primary { border-color: var(--accent2); color: var(--accent); }
+    .btn-sm.primary:hover { background: var(--accent2); color: #000; }
+
+    /* layout */
+    main { max-width: 860px; margin: 0 auto; padding: 2rem; }
+
+    /* state pages */
+    .state-page { text-align: center; padding: 5rem 2rem; color: var(--dim); }
+    .state-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .state-title { font-size: 1.2rem; color: var(--text); margin-bottom: 0.5rem; }
+    .state-link { color: var(--accent); text-decoration: underline; }
+
+    /* hero */
+    .pkg-hero { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.75rem 2rem; margin-bottom: 1.5rem; }
+    .pkg-hero-name { font-family: monospace; font-size: 2rem; font-weight: bold; color: var(--accent); margin-bottom: 0.6rem; word-break: break-all; }
+    .pkg-meta { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .ver-badge { background: var(--bg); border: 1px solid var(--accent2); border-radius: 12px; padding: 2px 10px; font-size: 0.75rem; font-family: monospace; color: var(--accent); }
+    .by-author { font-size: 0.82rem; color: var(--dim); }
+    .by-author strong { color: var(--text); }
+    .pkg-desc { font-size: 0.95rem; color: var(--text); line-height: 1.6; margin-bottom: 1.25rem; }
+
+    /* install block */
+    .install-block { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+    .install-label { font-size: 0.7rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.5px; padding: 0.4rem 0.85rem 0; }
+    .install-row { display: flex; align-items: center; padding: 0.45rem 0.85rem 0.55rem; gap: 0.75rem; }
+    .install-cmd { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; font-size: 0.95rem; color: var(--accent); flex: 1; }
+    .copy-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; color: var(--dim); padding: 0.25rem 0.65rem; font-size: 0.75rem; cursor: pointer; transition: border-color 0.12s, color 0.12s; white-space: nowrap; }
+    .copy-btn:hover { border-color: var(--accent2); color: var(--accent); }
+
+    /* actions row */
+    .actions-row { display: flex; gap: 0.6rem; margin-top: 1rem; flex-wrap: wrap; }
+    .action-btn { display: inline-block; padding: 0.45rem 1rem; border-radius: 4px; font-size: 0.82rem; cursor: pointer; text-decoration: none; border: 1px solid var(--border); color: var(--dim); background: none; transition: border-color 0.12s, color 0.12s; }
+    .action-btn:hover { border-color: var(--accent2); color: var(--text); }
+    .action-btn.accent { border-color: var(--accent2); color: var(--accent); }
+    .action-btn.accent:hover { background: var(--accent2); color: #000; }
+
+    /* section */
+    .section { margin-bottom: 1.5rem; }
+    .section-title { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--dim); margin-bottom: 0.6rem; }
+
+    /* code viewer */
+    .code-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+    .code-toolbar { background: var(--surface2); border-bottom: 1px solid var(--border); padding: 0.5rem 0.85rem; display: flex; align-items: center; justify-content: space-between; }
+    .code-filename { font-family: monospace; font-size: 0.8rem; color: var(--dim); }
+    .copy-code-btn { background: none; border: 1px solid var(--border); border-radius: 4px; color: var(--dim); padding: 0.22rem 0.6rem; font-size: 0.72rem; cursor: pointer; }
+    .copy-code-btn:hover { border-color: var(--accent2); color: var(--accent); }
+    .code-view {
+      padding: 1rem 1.2rem; font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+      font-size: 0.82rem; line-height: 1.65; overflow-x: auto; white-space: pre;
+      color: var(--text); counter-reset: line; max-height: 600px; overflow-y: auto;
+    }
+    .code-line { display: block; }
+    .code-line::before { content: counter(line); counter-increment: line; display: inline-block; width: 2.5rem; color: var(--dim); user-select: none; text-align: right; padding-right: 1rem; border-right: 1px solid var(--border); margin-right: 0.75rem; }
+    .hl-kw  { color: var(--hl-kw); }
+    .hl-str { color: var(--hl-str); }
+    .hl-cmt { color: var(--hl-cmt); font-style: italic; }
+    .hl-num { color: var(--hl-num); }
+
+    /* Not found */
+    .not-found { text-align: center; padding: 5rem 2rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="/" class="logo">MELON<span>/ pkg</span></a>
+  <div class="breadcrumb">
+    <a href="/">Registry</a>
+    <span class="sep">/</span>
+    <span class="current" id="bc-name">&#x2026;</span>
+  </div>
+  <div class="header-actions" id="header-actions"></div>
+</header>
+
+<main>
+  <div id="loading-state" class="state-page">
+    <div style="font-size:1.5rem;color:var(--dim)">&#x23F3;</div>
+    <div style="margin-top:0.5rem;font-size:0.9rem;color:var(--dim)">Loading&hellip;</div>
+  </div>
+
+  <div id="not-found" class="state-page" style="display:none">
+    <div class="state-icon">&#x2753;</div>
+    <div class="state-title">Package not found</div>
+    <div style="color:var(--dim);font-size:0.85rem;margin-bottom:1rem">This package doesn&rsquo;t exist in the registry.</div>
+    <a href="/" class="state-link">Browse all packages &rarr;</a>
+  </div>
+
+  <div id="pkg-content" style="display:none">
+
+    <!-- Hero -->
+    <div class="pkg-hero">
+      <div class="pkg-hero-name" id="pkg-name"></div>
+      <div class="pkg-meta">
+        <span class="ver-badge" id="pkg-ver"></span>
+        <span class="by-author" id="pkg-author"></span>
+      </div>
+      <div class="pkg-desc" id="pkg-desc"></div>
+
+      <div class="install-block">
+        <div class="install-label">Install in MelonOS terminal</div>
+        <div class="install-row">
+          <span class="install-cmd" id="install-cmd">pkg install &hellip;</span>
+          <button class="copy-btn" id="copy-btn">Copy</button>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <a class="action-btn accent" id="dl-btn" download>&#x2B07; Download .ms</a>
+        <a class="action-btn" id="dash-edit-btn" href="/dashboard.html" style="display:none">&#x270E; Edit in Dashboard</a>
+      </div>
+    </div>
+
+    <!-- Code -->
+    <div class="section">
+      <div class="section-title">Source Code</div>
+      <div class="code-wrap">
+        <div class="code-toolbar">
+          <span class="code-filename" id="code-filename"></span>
+          <button class="copy-code-btn" id="copy-code-btn">Copy code</button>
+        </div>
+        <pre class="code-view" id="code-view"><span class="code-line" style="color:var(--dim)">Loading code&hellip;</span></pre>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+'use strict';
+const SUPABASE_URL  = 'https://wapjzsofpgzatnovqyyf.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndhcGp6c29mcGd6YXRub3ZxeXlmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgwNzI4NTEsImV4cCI6MjA5MzY0ODg1MX0.M91Kv_iBW0WybkMWvga-pzHm6acfhB2JcESjd-swE_Y';
+const STORAGE_BASE  = SUPABASE_URL + '/storage/v1/object/public/melonscript-libs';
+const supa = supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+
+const params  = new URLSearchParams(location.search);
+const pkgName = (params.get('name') || '').trim().toLowerCase();
+
+function showNotFound() {
+    document.getElementById('loading-state').style.display = 'none';
+    document.getElementById('not-found').style.display = '';
+}
+
+function highlight(raw) {
+    var lines = raw.split('\n');
+    return lines.map(function(line) {
+        var escaped = line.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        var trimmed = line.trimStart();
+        if (trimmed.startsWith('#')) {
+            return '<span class="code-line"><span class="hl-cmt">' + escaped + '</span></span>';
+        }
+        // strings
+        escaped = escaped.replace(/"([^"\\]|\\.)*"/g, '<span class="hl-str">$&</span>');
+        // keywords (skip inside already-wrapped spans)
+        escaped = escaped.replace(
+            /\b(fn|end|if|else|elif|while|for|return|var|import|and|or|not|true|false|null)\b(?![^<]*>)/g,
+            '<span class="hl-kw">$1</span>'
+        );
+        // numbers
+        escaped = escaped.replace(/\b(\d+(\.\d+)?)\b(?![^<]*>)/g, '<span class="hl-num">$1</span>');
+        return '<span class="code-line">' + escaped + '</span>';
+    }).join('\n');
+}
+
+async function main() {
+    if (!pkgName) { showNotFound(); return; }
+
+    // Check current user session (to show edit button)
+    var sess = await supa.auth.getSession();
+    var currentUser = (sess.data && sess.data.session) ? sess.data.session.user : null;
+
+    // Update header
+    var ha = document.getElementById('header-actions');
+    ha.innerHTML = '';
+    if (currentUser) {
+        var dashLink = document.createElement('a');
+        dashLink.href = '/dashboard.html';
+        dashLink.className = 'btn-sm';
+        dashLink.textContent = 'Dashboard';
+        ha.appendChild(dashLink);
+    }
+    var regLink = document.createElement('a');
+    regLink.href = '/';
+    regLink.className = 'btn-sm primary';
+    regLink.textContent = 'Registry';
+    ha.appendChild(regLink);
+
+    // Fetch package metadata
+    var r;
+    try {
+        r = await fetch('/api/packages/' + encodeURIComponent(pkgName));
+    } catch(e) { showNotFound(); return; }
+    if (!r.ok) { showNotFound(); return; }
+
+    var pkg = await r.json();
+
+    // Populate page
+    document.getElementById('page-title').textContent = pkg.name + ' \u2014 MelonOS Registry';
+    document.getElementById('bc-name').textContent = pkg.name;
+    document.getElementById('pkg-name').textContent = pkg.name;
+    document.getElementById('pkg-ver').textContent = 'v' + (pkg.version || '?');
+
+    var authorEl = document.getElementById('pkg-author');
+    if (pkg.author) {
+        authorEl.innerHTML = 'by <strong>' + pkg.author.replace(/</g,'&lt;') + '</strong>';
+    } else {
+        authorEl.textContent = '';
+    }
+
+    document.getElementById('pkg-desc').textContent = pkg.description || 'No description.';
+    document.getElementById('install-cmd').textContent = 'pkg install ' + pkg.name;
+    document.getElementById('code-filename').textContent = pkg.filename;
+
+    var dlBtn = document.getElementById('dl-btn');
+    dlBtn.href = STORAGE_BASE + '/' + encodeURIComponent(pkg.filename);
+    dlBtn.download = pkg.filename;
+
+    // Show edit-in-dashboard if owner
+    if (currentUser && pkg.owner_id === currentUser.id) {
+        document.getElementById('dash-edit-btn').style.display = '';
+    }
+
+    // Copy install command
+    document.getElementById('copy-btn').addEventListener('click', function() {
+        navigator.clipboard.writeText('pkg install ' + pkg.name).then(function() {
+            document.getElementById('copy-btn').textContent = 'Copied!';
+            setTimeout(function() { document.getElementById('copy-btn').textContent = 'Copy'; }, 1500);
+        });
+    });
+
+    // Show content
+    document.getElementById('loading-state').style.display = 'none';
+    document.getElementById('pkg-content').style.display = '';
+
+    // Fetch code
+    var rawCode = '';
+    try {
+        var cr = await fetch(STORAGE_BASE + '/' + encodeURIComponent(pkg.filename));
+        if (cr.ok) {
+            rawCode = await cr.text();
+            document.getElementById('code-view').innerHTML = highlight(rawCode);
+        } else {
+            document.getElementById('code-view').textContent = 'Code not available.';
+        }
+    } catch(e) {
+        document.getElementById('code-view').textContent = 'Could not load code.';
+    }
+
+    // Copy code button
+    document.getElementById('copy-code-btn').addEventListener('click', function() {
+        if (!rawCode) return;
+        navigator.clipboard.writeText(rawCode).then(function() {
+            document.getElementById('copy-code-btn').textContent = 'Copied!';
+            setTimeout(function() { document.getElementById('copy-code-btn').textContent = 'Copy code'; }, 1500);
+        });
+    });
+}
+
+main();
+</script>
+</body>
+</html>

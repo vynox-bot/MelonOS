@@ -1,0 +1,47 @@
+== MelonScript Syntax ==
+
+VARIABLES     x = 42
+              s = "hello"
+              b = true
+
+ARITHMETIC    + - * / %
+COMPARE       == != < > <= >=
+LOGIC         and  or  not
+STRINGS       s = "hi" + " there"   # concatenation
+
+ARRAYS        a = [1, 2, 3]         # literal (max 16 elements)
+              a[i]                   # read by index
+              a[i] = x              # write by index
+              push(a, v)            # append
+              pop(a)                # remove last, return it
+
+IF
+  if x > 5 then
+    print("big")
+  elif x == 5 then
+    print("five")
+  else
+    print("small")
+  end
+
+WHILE         while x > 0 do
+                x = x - 1
+              end
+
+FOR           for i = 1 to 10 do
+                print(i)
+              end
+              for i = 10 to 1 step -1 do
+                print(i)
+              end
+
+FUNCTIONS     fn add(a, b)
+                return a + b
+              end
+              print(add(3, 4))
+
+FILE I/O      writefile("/path", "data")
+              content = readfile("/path")
+
+COMMENTS      # this is a comment
+BREAK         break  (exits innermost loop)

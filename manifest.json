@@ -1,0 +1,1578 @@
+{
+  "assets/fs/apps/files.app": {
+    "mtimeMs": 1776787740953.9868,
+    "size": 47
+  },
+  "assets/fs/apps/terminal.app": {
+    "mtimeMs": 1776787740953.9868,
+    "size": 53
+  },
+  "assets/fs/docs/readme.txt": {
+    "mtimeMs": 1776787740953.9868,
+    "size": 155
+  },
+  "assets/fs/home/user/hello.txt": {
+    "mtimeMs": 1776787740953.9868,
+    "size": 21
+  },
+  "assets/fs/home/user/index.html": {
+    "mtimeMs": 1777564062697.339,
+    "size": 252
+  },
+  "assets/fs/home/user/test.ms": {
+    "mtimeMs": 1777573899980.4104,
+    "size": 54
+  },
+  "assets/fs/system/about.txt": {
+    "mtimeMs": 1776787740953.9868,
+    "size": 161
+  },
+  "assets/fs/system/desktop.cfg": {
+    "mtimeMs": 1776787740953.9868,
+    "size": 46
+  },
+  "assets/fs/system/MelonScript/builtins.txt": {
+    "mtimeMs": 1777566616933.6196,
+    "size": 1833
+  },
+  "assets/fs/system/MelonScript/examples.ms": {
+    "mtimeMs": 1777037142776.077,
+    "size": 1210
+  },
+  "assets/fs/system/MelonScript/README.txt": {
+    "mtimeMs": 1776792977203.8176,
+    "size": 488
+  },
+  "assets/fs/system/MelonScript/syntax.txt": {
+    "mtimeMs": 1776865172491.8638,
+    "size": 1164
+  },
+  "assets/fs/system/MelonScript/window.ms": {
+    "mtimeMs": 1776869193787.2988,
+    "size": 4034
+  },
+  "assets/startup2.mp3": {
+    "mtimeMs": 1776695741158.8042,
+    "size": 45824
+  },
+  "assets/startup2.raw": {
+    "mtimeMs": 1776782587826.9634,
+    "size": 384000
+  },
+  "assets/wads/README.txt": {
+    "mtimeMs": 1777574092887.128,
+    "size": 1089
+  },
+  "boot/boot.asm": {
+    "mtimeMs": 1775811703456.8708,
+    "size": 11946
+  },
+  "boot/stage1.asm": {
+    "mtimeMs": 1775842691968.8518,
+    "size": 2368
+  },
+  "boot/stage2.asm": {
+    "mtimeMs": 1777397493350.4072,
+    "size": 8797
+  },
+  "boot.png": {
+    "mtimeMs": 1775841166318.4712,
+    "size": 1790
+  },
+  "boot.ppm": {
+    "mtimeMs": 1775842722690.0054,
+    "size": 1440015
+  },
+  "boot2.png": {
+    "mtimeMs": 1775841416909.9785,
+    "size": 1526
+  },
+  "boot2.ppm": {
+    "mtimeMs": 1775841396320.0427,
+    "size": 1440015
+  },
+  "build/ac97.o": {
+    "mtimeMs": 1777573909368.4883,
+    "size": 3776
+  },
+  "build/arp.o": {
+    "mtimeMs": 1777573911070.0625,
+    "size": 3824
+  },
+  "build/ata.o": {
+    "mtimeMs": 1777573909446.5068,
+    "size": 1528
+  },
+  "build/browser.o": {
+    "mtimeMs": 1777573912451.9663,
+    "size": 35832
+  },
+  "build/bsod.o": {
+    "mtimeMs": 1777573904963.397,
+    "size": 4920
+  },
+  "build/cursor.o": {
+    "mtimeMs": 1777573905783.2783,
+    "size": 3632
+  },
+  "build/desktop.o": {
+    "mtimeMs": 1777573906141.0588,
+    "size": 5880
+  },
+  "build/dhcp.o": {
+    "mtimeMs": 1777573910943.5186,
+    "size": 5456
+  },
+  "build/diagnostics.o": {
+    "mtimeMs": 1777573907462.3174,
+    "size": 12736
+  },
+  "build/dns.o": {
+    "mtimeMs": 1777573911178.0586,
+    "size": 3328
+  },
+  "build/doom.o": {
+    "mtimeMs": 1777573908421.4873,
+    "size": 8864
+  },
+  "build/doomgeneric_shim.o": {
+    "mtimeMs": 1777573908604.5298,
+    "size": 17152
+  },
+  "build/editor.o": {
+    "mtimeMs": 1777573908806.1128,
+    "size": 11024
+  },
+  "build/embed_audio": {
+    "mtimeMs": 1777573913525.329,
+    "size": 16400
+  },
+  "build/embed_audio.exe": {
+    "mtimeMs": 1777575129673.6167,
+    "size": 268580
+  },
+  "build/entry.o": {
+    "mtimeMs": 1777573904461.9507,
+    "size": 1136
+  },
+  "build/fb.o": {
+    "mtimeMs": 1777575128280.2046,
+    "size": 4151
+  },
+  "build/files.o": {
+    "mtimeMs": 1777573908217.3853,
+    "size": 20608
+  },
+  "build/font.o": {
+    "mtimeMs": 1777573905413.1304,
+    "size": 5528
+  },
+  "build/heap.o": {
+    "mtimeMs": 1777573905168.4756,
+    "size": 1824
+  },
+  "build/image.o": {
+    "mtimeMs": 1777573909173.7126,
+    "size": 5872
+  },
+  "build/kernel.bin": {
+    "mtimeMs": 1777575128966.0427,
+    "size": 183888
+  },
+  "build/kernel.elf": {
+    "mtimeMs": 1777575128900.822,
+    "size": 211733
+  },
+  "build/kernel.o": {
+    "mtimeMs": 1777573904811.689,
+    "size": 7168
+  },
+  "build/kernel_load.inc": {
+    "mtimeMs": 1777575129121.5574,
+    "size": 67
+  },
+  "build/kernel_load_params": {
+    "mtimeMs": 1777573904420.9333,
+    "size": 16240
+  },
+  "build/kernel_load_params.exe": {
+    "mtimeMs": 1777575127944.1567,
+    "size": 268253
+  },
+  "build/keyboard.o": {
+    "mtimeMs": 1777573906457.538,
+    "size": 5952
+  },
+  "build/melonfs.o": {
+    "mtimeMs": 1777573907807.7454,
+    "size": 3216
+  },
+  "build/mkmelonfs": {
+    "mtimeMs": 1777573914051.9497,
+    "size": 16928
+  },
+  "build/mkmelonfs.exe": {
+    "mtimeMs": 1777575130157.6858,
+    "size": 306651
+  },
+  "build/mouse.o": {
+    "mtimeMs": 1777573905676.2488,
+    "size": 2448
+  },
+  "build/net.o": {
+    "mtimeMs": 1777573910810.0627,
+    "size": 3936
+  },
+  "build/net_info.o": {
+    "mtimeMs": 1777573912605.005,
+    "size": 5600
+  },
+  "build/pci.o": {
+    "mtimeMs": 1777573910587.5852,
+    "size": 1808
+  },
+  "build/pmm.o": {
+    "mtimeMs": 1777573905073.4429,
+    "size": 1960
+  },
+  "build/regedit.o": {
+    "mtimeMs": 1777573909030.2031,
+    "size": 20616
+  },
+  "build/rtc.o": {
+    "mtimeMs": 1777573910438.9255,
+    "size": 2192
+  },
+  "build/rtl8139.o": {
+    "mtimeMs": 1777573910688.1345,
+    "size": 3320
+  },
+  "build/script.o": {
+    "mtimeMs": 1777573910339.0793,
+    "size": 49616
+  },
+  "build/settings.o": {
+    "mtimeMs": 1777575128734.3062,
+    "size": 16071
+  },
+  "build/sound.o": {
+    "mtimeMs": 1777573909262.956,
+    "size": 2344
+  },
+  "build/stage1.bin": {
+    "mtimeMs": 1777573903820.8047,
+    "size": 512
+  },
+  "build/stage2.bin": {
+    "mtimeMs": 1777575129172.554,
+    "size": 4096
+  },
+  "build/startmenu.o": {
+    "mtimeMs": 1777573905974.8384,
+    "size": 6320
+  },
+  "build/taskbar.o": {
+    "mtimeMs": 1777573905573.7021,
+    "size": 6960
+  },
+  "build/tcp.o": {
+    "mtimeMs": 1777573911336.46,
+    "size": 6120
+  },
+  "build/terminal.o": {
+    "mtimeMs": 1777573906969.2205,
+    "size": 28208
+  },
+  "build/timer.o": {
+    "mtimeMs": 1777573906543.983,
+    "size": 2312
+  },
+  "build/timezone.o": {
+    "mtimeMs": 1777573910495.9333,
+    "size": 1240
+  },
+  "build/tls.o": {
+    "mtimeMs": 1777573911739.2231,
+    "size": 21848
+  },
+  "build/vfs.o": {
+    "mtimeMs": 1777573907691.1975,
+    "size": 9760
+  },
+  "build/wad.o": {
+    "mtimeMs": 1777573907900.219,
+    "size": 1544
+  },
+  "build/window.o": {
+    "mtimeMs": 1777573906364.5007,
+    "size": 11200
+  },
+  "kernel/apps/browser.c": {
+    "mtimeMs": 1777569783068.5112,
+    "size": 44383
+  },
+  "kernel/apps/browser.h": {
+    "mtimeMs": 1777563885268.6606,
+    "size": 533
+  },
+  "kernel/apps/diagnostics.c": {
+    "mtimeMs": 1777303221002.582,
+    "size": 9972
+  },
+  "kernel/apps/diagnostics.h": {
+    "mtimeMs": 1775835279601.0273,
+    "size": 233
+  },
+  "kernel/apps/doom.c": {
+    "mtimeMs": 1776785841418.204,
+    "size": 9168
+  },
+  "kernel/apps/doom.h": {
+    "mtimeMs": 1776785841418.204,
+    "size": 475
+  },
+  "kernel/apps/doomgeneric_shim.c": {
+    "mtimeMs": 1775844456802.2776,
+    "size": 11796
+  },
+  "kernel/apps/doomgeneric_shim.h": {
+    "mtimeMs": 1775844456801.7786,
+    "size": 1982
+  },
+  "kernel/apps/doom_compat.c": {
+    "mtimeMs": 1775886842305.3354,
+    "size": 30458
+  },
+  "kernel/apps/doom_compat.h": {
+    "mtimeMs": 1775841948891.7622,
+    "size": 600
+  },
+  "kernel/apps/doom_i_system.c": {
+    "mtimeMs": 1775844456802.2776,
+    "size": 2689
+  },
+  "kernel/apps/doom_i_video.c": {
+    "mtimeMs": 1775840275343.1653,
+    "size": 3568
+  },
+  "kernel/apps/doom_stubs.c": {
+    "mtimeMs": 1775840275343.1653,
+    "size": 2529
+  },
+  "kernel/apps/editor.c": {
+    "mtimeMs": 1775833496591.811,
+    "size": 13822
+  },
+  "kernel/apps/editor.h": {
+    "mtimeMs": 1775833371458.6223,
+    "size": 402
+  },
+  "kernel/apps/files.c": {
+    "mtimeMs": 1777564519437.6577,
+    "size": 27360
+  },
+  "kernel/apps/files.h": {
+    "mtimeMs": 1775830224955.764,
+    "size": 251
+  },
+  "kernel/apps/net_info.c": {
+    "mtimeMs": 1777566010546.6128,
+    "size": 5194
+  },
+  "kernel/apps/net_info.h": {
+    "mtimeMs": 1777565604529.0164,
+    "size": 90
+  },
+  "kernel/apps/regedit.c": {
+    "mtimeMs": 1777303221016.614,
+    "size": 24145
+  },
+  "kernel/apps/regedit.h": {
+    "mtimeMs": 1776682905338.8857,
+    "size": 617
+  },
+  "kernel/apps/script.c": {
+    "mtimeMs": 1777568568259.7212,
+    "size": 76205
+  },
+  "kernel/apps/script.h": {
+    "mtimeMs": 1777566616933.6196,
+    "size": 3200
+  },
+  "kernel/apps/settings.c": {
+    "mtimeMs": 1777575146280.5964,
+    "size": 28174
+  },
+  "kernel/apps/settings.h": {
+    "mtimeMs": 1777036803785.746,
+    "size": 390
+  },
+  "kernel/apps/terminal.c": {
+    "mtimeMs": 1777301807116.7815,
+    "size": 37129
+  },
+  "kernel/apps/terminal.h": {
+    "mtimeMs": 1775824958603.2412,
+    "size": 571
+  },
+  "kernel/apps/timezone.c": {
+    "mtimeMs": 1777037017826.0408,
+    "size": 266
+  },
+  "kernel/apps/timezone.h": {
+    "mtimeMs": 1777036803785.746,
+    "size": 225
+  },
+  "kernel/apps/volume.c": {
+    "mtimeMs": 1777303221025.625,
+    "size": 5023
+  },
+  "kernel/apps/volume.h": {
+    "mtimeMs": 1776691580980.6804,
+    "size": 300
+  },
+  "kernel/core/boot_info.h": {
+    "mtimeMs": 1775811703457.369,
+    "size": 1191
+  },
+  "kernel/core/bsod.c": {
+    "mtimeMs": 1776683856916.9768,
+    "size": 8634
+  },
+  "kernel/core/bsod.h": {
+    "mtimeMs": 1776683432781.9565,
+    "size": 666
+  },
+  "kernel/core/entry.asm": {
+    "mtimeMs": 1777397493349.9094,
+    "size": 2061
+  },
+  "kernel/core/kernel.c": {
+    "mtimeMs": 1777566288235.1035,
+    "size": 6648
+  },
+  "kernel/core/linker.ld": {
+    "mtimeMs": 1777482456026.963,
+    "size": 1262
+  },
+  "kernel/core/port.h": {
+    "mtimeMs": 1776693555379.8494,
+    "size": 1327
+  },
+  "kernel/drivers/ac97.c": {
+    "mtimeMs": 1776781106946.3037,
+    "size": 10986
+  },
+  "kernel/drivers/ac97.h": {
+    "mtimeMs": 1776697358215.1084,
+    "size": 1456
+  },
+  "kernel/drivers/ata.c": {
+    "mtimeMs": 1776872849505.3467,
+    "size": 2363
+  },
+  "kernel/drivers/ata.h": {
+    "mtimeMs": 1776788325273.5576,
+    "size": 641
+  },
+  "kernel/drivers/cursor.c": {
+    "mtimeMs": 1775820643494.7512,
+    "size": 4420
+  },
+  "kernel/drivers/cursor.h": {
+    "mtimeMs": 1775819689419.6543,
+    "size": 703
+  },
+  "kernel/drivers/fb.c": {
+    "mtimeMs": 1777575146280.5964,
+    "size": 7379
+  },
+  "kernel/drivers/fb.h": {
+    "mtimeMs": 1777570402256.6543,
+    "size": 3481
+  },
+  "kernel/drivers/font.c": {
+    "mtimeMs": 1775887149880.5645,
+    "size": 15521
+  },
+  "kernel/drivers/font.h": {
+    "mtimeMs": 1775818134934.9524,
+    "size": 1303
+  },
+  "kernel/drivers/image.c": {
+    "mtimeMs": 1776690803674.48,
+    "size": 14583
+  },
+  "kernel/drivers/image.h": {
+    "mtimeMs": 1776688693635.2688,
+    "size": 1094
+  },
+  "kernel/drivers/keyboard.c": {
+    "mtimeMs": 1776790302999.9678,
+    "size": 9947
+  },
+  "kernel/drivers/keyboard.h": {
+    "mtimeMs": 1776790302999.9678,
+    "size": 5159
+  },
+  "kernel/drivers/melon_ppm.c": {
+    "mtimeMs": 1776688050307.7805,
+    "size": 8192
+  },
+  "kernel/drivers/melon_ppm.h": {
+    "mtimeMs": 1776688693635.771,
+    "size": 190
+  },
+  "kernel/drivers/mouse.c": {
+    "mtimeMs": 1775826125797.0496,
+    "size": 5140
+  },
+  "kernel/drivers/mouse.h": {
+    "mtimeMs": 1775819689419.6543,
+    "size": 651
+  },
+  "kernel/drivers/pci.c": {
+    "mtimeMs": 1777050403641.0996,
+    "size": 2581
+  },
+  "kernel/drivers/pci.h": {
+    "mtimeMs": 1777050403640.6025,
+    "size": 1166
+  },
+  "kernel/drivers/rtc.c": {
+    "mtimeMs": 1777040157019.1753,
+    "size": 4069
+  },
+  "kernel/drivers/rtc.h": {
+    "mtimeMs": 1777037410944.4087,
+    "size": 832
+  },
+  "kernel/drivers/rtl8139.c": {
+    "mtimeMs": 1777055596926.7908,
+    "size": 9629
+  },
+  "kernel/drivers/rtl8139.h": {
+    "mtimeMs": 1777055596926.7908,
+    "size": 1175
+  },
+  "kernel/drivers/sound.c": {
+    "mtimeMs": 1776698784215.3367,
+    "size": 4002
+  },
+  "kernel/drivers/sound.h": {
+    "mtimeMs": 1776693555379.8494,
+    "size": 1605
+  },
+  "kernel/drivers/timer.c": {
+    "mtimeMs": 1775834890574.6487,
+    "size": 2039
+  },
+  "kernel/drivers/timer.h": {
+    "mtimeMs": 1775834890574.6487,
+    "size": 683
+  },
+  "kernel/fs/melonfs.c": {
+    "mtimeMs": 1776872849505.3467,
+    "size": 6509
+  },
+  "kernel/fs/melonfs.h": {
+    "mtimeMs": 1776788325273.5576,
+    "size": 1108
+  },
+  "kernel/fs/vfs.c": {
+    "mtimeMs": 1776872849507.8472,
+    "size": 16302
+  },
+  "kernel/fs/vfs.h": {
+    "mtimeMs": 1776788325276.5703,
+    "size": 5772
+  },
+  "kernel/fs/wad.c": {
+    "mtimeMs": 1775833371464.129,
+    "size": 2310
+  },
+  "kernel/fs/wad.h": {
+    "mtimeMs": 1775833371461.132,
+    "size": 498
+  },
+  "kernel/memory/heap.c": {
+    "mtimeMs": 1776872849524.8477,
+    "size": 3265
+  },
+  "kernel/memory/heap.h": {
+    "mtimeMs": 1775810003090.2378,
+    "size": 898
+  },
+  "kernel/memory/pmm.c": {
+    "mtimeMs": 1775844456808.2883,
+    "size": 2570
+  },
+  "kernel/memory/pmm.h": {
+    "mtimeMs": 1777397493350.4072,
+    "size": 1341
+  },
+  "kernel/net/arp.c": {
+    "mtimeMs": 1777092318702.9846,
+    "size": 7168
+  },
+  "kernel/net/arp.h": {
+    "mtimeMs": 1777092318702.9846,
+    "size": 1022
+  },
+  "kernel/net/dhcp.c": {
+    "mtimeMs": 1777055682629.5876,
+    "size": 11223
+  },
+  "kernel/net/dhcp.h": {
+    "mtimeMs": 1777055596931.8008,
+    "size": 961
+  },
+  "kernel/net/dns.c": {
+    "mtimeMs": 1777092744058.7607,
+    "size": 6364
+  },
+  "kernel/net/dns.h": {
+    "mtimeMs": 1777092744056.7534,
+    "size": 498
+  },
+  "kernel/net/net.c": {
+    "mtimeMs": 1777092744055.7466,
+    "size": 7732
+  },
+  "kernel/net/net.h": {
+    "mtimeMs": 1777092744055.7466,
+    "size": 2409
+  },
+  "kernel/net/tcp.c": {
+    "mtimeMs": 1777093732019.4258,
+    "size": 18407
+  },
+  "kernel/net/tcp.h": {
+    "mtimeMs": 1777093732019.4258,
+    "size": 1592
+  },
+  "kernel/net/tls.c": {
+    "mtimeMs": 1777563577616.313,
+    "size": 50708
+  },
+  "kernel/net/tls.h": {
+    "mtimeMs": 1777558697814.8296,
+    "size": 1432
+  },
+  "kernel/ui/desktop.c": {
+    "mtimeMs": 1776791671411.1873,
+    "size": 7431
+  },
+  "kernel/ui/desktop.h": {
+    "mtimeMs": 1775896226510.4412,
+    "size": 803
+  },
+  "kernel/ui/startmenu.c": {
+    "mtimeMs": 1777094137373.3113,
+    "size": 9127
+  },
+  "kernel/ui/startmenu.h": {
+    "mtimeMs": 1777094137373.3113,
+    "size": 2329
+  },
+  "kernel/ui/taskbar.c": {
+    "mtimeMs": 1777566288235.1035,
+    "size": 12422
+  },
+  "kernel/ui/taskbar.h": {
+    "mtimeMs": 1777566288235.1035,
+    "size": 2645
+  },
+  "kernel/ui/window.c": {
+    "mtimeMs": 1777298131871.9058,
+    "size": 20777
+  },
+  "kernel/ui/window.h": {
+    "mtimeMs": 1776790852795.087,
+    "size": 8086
+  },
+  "Makefile": {
+    "mtimeMs": 1777566288234.6006,
+    "size": 15171
+  },
+  "melon.img": {
+    "mtimeMs": 1777575131006.744,
+    "size": 33554432
+  },
+  "melon.ppm": {
+    "mtimeMs": 1777041131631.5835,
+    "size": 1345
+  },
+  "run.sh": {
+    "mtimeMs": 1776864244101.5713,
+    "size": 31
+  },
+  "third_party/doomgeneric/.gitignore": {
+    "mtimeMs": 1775836498185.08,
+    "size": 112
+  },
+  "third_party/doomgeneric/doomgeneric/am_map.c": {
+    "mtimeMs": 1775836498247.6582,
+    "size": 29162
+  },
+  "third_party/doomgeneric/doomgeneric/am_map.h": {
+    "mtimeMs": 1775836498252.1577,
+    "size": 1292
+  },
+  "third_party/doomgeneric/doomgeneric/config.h": {
+    "mtimeMs": 1775836498254.6616,
+    "size": 2901
+  },
+  "third_party/doomgeneric/doomgeneric/deh_main.h": {
+    "mtimeMs": 1775836498319.242,
+    "size": 1541
+  },
+  "third_party/doomgeneric/doomgeneric/deh_misc.h": {
+    "mtimeMs": 1775836498321.7417,
+    "size": 3154
+  },
+  "third_party/doomgeneric/doomgeneric/deh_str.h": {
+    "mtimeMs": 1775836498324.246,
+    "size": 1242
+  },
+  "third_party/doomgeneric/doomgeneric/doom.h": {
+    "mtimeMs": 1775836498326.751,
+    "size": 1780
+  },
+  "third_party/doomgeneric/doomgeneric/doomdata.h": {
+    "mtimeMs": 1775836498328.7524,
+    "size": 4892
+  },
+  "third_party/doomgeneric/doomgeneric/doomdef.c": {
+    "mtimeMs": 1775836498332.7507,
+    "size": 831
+  },
+  "third_party/doomgeneric/doomgeneric/doomdef.h": {
+    "mtimeMs": 1775836498335.2622,
+    "size": 3282
+  },
+  "third_party/doomgeneric/doomgeneric/doomfeatures.h": {
+    "mtimeMs": 1775836498337.7659,
+    "size": 1060
+  },
+  "third_party/doomgeneric/doomgeneric/doomgeneric.c": {
+    "mtimeMs": 1775836498340.2705,
+    "size": 417
+  },
+  "third_party/doomgeneric/doomgeneric/doomgeneric.h": {
+    "mtimeMs": 1775836498341.77,
+    "size": 842
+  },
+  "third_party/doomgeneric/doomgeneric/doomgeneric.vcxproj": {
+    "mtimeMs": 1775836498344.7864,
+    "size": 14865
+  },
+  "third_party/doomgeneric/doomgeneric/doomgeneric.vcxproj.filters": {
+    "mtimeMs": 1775836498347.7864,
+    "size": 17367
+  },
+  "third_party/doomgeneric/doomgeneric/doomgeneric_allegro.c": {
+    "mtimeMs": 1775836498350.786,
+    "size": 8560
+  },
+  "third_party/doomgeneric/doomgeneric/doomgeneric_emscripten.c": {
+    "mtimeMs": 1775836498354.2896,
+    "size": 4433
+  },
+  "third_party/doomgeneric/doomgeneric/doomgeneric_linuxvt.c": {
+    "mtimeMs": 1775836498357.3,
+    "size": 12102
+  },
+  "third_party/doomgeneric/doomgeneric/doomgeneric_sdl.c": {
+    "mtimeMs": 1775836498361.3,
+    "size": 4688
+  },
+  "third_party/doomgeneric/doomgeneric/doomgeneric_soso.c": {
+    "mtimeMs": 1775836498364.307,
+    "size": 5713
+  },
+  "third_party/doomgeneric/doomgeneric/doomgeneric_sosox.c": {
+    "mtimeMs": 1775836498367.3203,
+    "size": 6431
+  },
+  "third_party/doomgeneric/doomgeneric/doomgeneric_win.c": {
+    "mtimeMs": 1775836498370.3196,
+    "size": 3948
+  },
+  "third_party/doomgeneric/doomgeneric/doomgeneric_xlib.c": {
+    "mtimeMs": 1775836498372.8174,
+    "size": 4795
+  },
+  "third_party/doomgeneric/doomgeneric/doomkeys.h": {
+    "mtimeMs": 1775836498375.326,
+    "size": 2701
+  },
+  "third_party/doomgeneric/doomgeneric/doomstat.c": {
+    "mtimeMs": 1775836498378.8347,
+    "size": 994
+  },
+  "third_party/doomgeneric/doomgeneric/doomstat.h": {
+    "mtimeMs": 1775836498381.3345,
+    "size": 7067
+  },
+  "third_party/doomgeneric/doomgeneric/doomtype.h": {
+    "mtimeMs": 1775840570846.9707,
+    "size": 2629
+  },
+  "third_party/doomgeneric/doomgeneric/dstrings.c": {
+    "mtimeMs": 1775836498387.3486,
+    "size": 2376
+  },
+  "third_party/doomgeneric/doomgeneric/dstrings.h": {
+    "mtimeMs": 1775836498390.3481,
+    "size": 989
+  },
+  "third_party/doomgeneric/doomgeneric/dummy.c": {
+    "mtimeMs": 1775836498392.8481,
+    "size": 2048
+  },
+  "third_party/doomgeneric/doomgeneric/d_englsh.h": {
+    "mtimeMs": 1775836498260.6663,
+    "size": 22448
+  },
+  "third_party/doomgeneric/doomgeneric/d_event.c": {
+    "mtimeMs": 1775836498265.6746,
+    "size": 1490
+  },
+  "third_party/doomgeneric/doomgeneric/d_event.h": {
+    "mtimeMs": 1775836498268.1753,
+    "size": 3323
+  },
+  "third_party/doomgeneric/doomgeneric/d_items.c": {
+    "mtimeMs": 1775836498271.1736,
+    "size": 1996
+  },
+  "third_party/doomgeneric/doomgeneric/d_items.h": {
+    "mtimeMs": 1775836498273.1738,
+    "size": 1030
+  },
+  "third_party/doomgeneric/doomgeneric/d_iwad.c": {
+    "mtimeMs": 1775840064303.763,
+    "size": 19785
+  },
+  "third_party/doomgeneric/doomgeneric/d_iwad.h": {
+    "mtimeMs": 1775836498280.6924,
+    "size": 1688
+  },
+  "third_party/doomgeneric/doomgeneric/d_loop.c": {
+    "mtimeMs": 1775836498283.1904,
+    "size": 17497
+  },
+  "third_party/doomgeneric/doomgeneric/d_loop.h": {
+    "mtimeMs": 1775836498288.2073,
+    "size": 2446
+  },
+  "third_party/doomgeneric/doomgeneric/d_main.c": {
+    "mtimeMs": 1775839972016.901,
+    "size": 46782
+  },
+  "third_party/doomgeneric/doomgeneric/d_main.h": {
+    "mtimeMs": 1775836498297.215,
+    "size": 1065
+  },
+  "third_party/doomgeneric/doomgeneric/d_mode.c": {
+    "mtimeMs": 1775836498299.215,
+    "size": 5074
+  },
+  "third_party/doomgeneric/doomgeneric/d_mode.h": {
+    "mtimeMs": 1775836498302.215,
+    "size": 3040
+  },
+  "third_party/doomgeneric/doomgeneric/d_net.c": {
+    "mtimeMs": 1775836498304.7239,
+    "size": 6985
+  },
+  "third_party/doomgeneric/doomgeneric/d_player.h": {
+    "mtimeMs": 1775836498308.7239,
+    "size": 4666
+  },
+  "third_party/doomgeneric/doomgeneric/d_textur.h": {
+    "mtimeMs": 1775836498312.2322,
+    "size": 971
+  },
+  "third_party/doomgeneric/doomgeneric/d_think.h": {
+    "mtimeMs": 1775836498314.7422,
+    "size": 1549
+  },
+  "third_party/doomgeneric/doomgeneric/d_ticcmd.h": {
+    "mtimeMs": 1775836498317.2417,
+    "size": 1600
+  },
+  "third_party/doomgeneric/doomgeneric/f_finale.c": {
+    "mtimeMs": 1775836498395.3567,
+    "size": 15409
+  },
+  "third_party/doomgeneric/doomgeneric/f_finale.h": {
+    "mtimeMs": 1775836498398.857,
+    "size": 963
+  },
+  "third_party/doomgeneric/doomgeneric/f_wipe.c": {
+    "mtimeMs": 1775836498401.8577,
+    "size": 5370
+  },
+  "third_party/doomgeneric/doomgeneric/f_wipe.h": {
+    "mtimeMs": 1775836498404.8674,
+    "size": 1226
+  },
+  "third_party/doomgeneric/doomgeneric/gusconf.c": {
+    "mtimeMs": 1775836498415.887,
+    "size": 6016
+  },
+  "third_party/doomgeneric/doomgeneric/gusconf.h": {
+    "mtimeMs": 1775836498419.8838,
+    "size": 829
+  },
+  "third_party/doomgeneric/doomgeneric/g_game.c": {
+    "mtimeMs": 1775836498407.8696,
+    "size": 55517
+  },
+  "third_party/doomgeneric/doomgeneric/g_game.h": {
+    "mtimeMs": 1775836498413.376,
+    "size": 1996
+  },
+  "third_party/doomgeneric/doomgeneric/hu_lib.c": {
+    "mtimeMs": 1775836498422.3835,
+    "size": 6591
+  },
+  "third_party/doomgeneric/doomgeneric/hu_lib.h": {
+    "mtimeMs": 1775836498425.3943,
+    "size": 3812
+  },
+  "third_party/doomgeneric/doomgeneric/hu_stuff.c": {
+    "mtimeMs": 1775836498428.394,
+    "size": 12875
+  },
+  "third_party/doomgeneric/doomgeneric/hu_stuff.h": {
+    "mtimeMs": 1775836498431.8943,
+    "size": 1401
+  },
+  "third_party/doomgeneric/doomgeneric/icon.c": {
+    "mtimeMs": 1775836498516.034,
+    "size": 19044
+  },
+  "third_party/doomgeneric/doomgeneric/info.c": {
+    "mtimeMs": 1775836498520.5332,
+    "size": 144210
+  },
+  "third_party/doomgeneric/doomgeneric/info.h": {
+    "mtimeMs": 1775836498524.5398,
+    "size": 23059
+  },
+  "third_party/doomgeneric/doomgeneric/i_allegromusic.c": {
+    "mtimeMs": 1775836498434.9019,
+    "size": 5709
+  },
+  "third_party/doomgeneric/doomgeneric/i_allegrosound.c": {
+    "mtimeMs": 1775836498437.905,
+    "size": 9480
+  },
+  "third_party/doomgeneric/doomgeneric/i_cdmus.c": {
+    "mtimeMs": 1775836498441.4092,
+    "size": 4525
+  },
+  "third_party/doomgeneric/doomgeneric/i_cdmus.h": {
+    "mtimeMs": 1775836498444.4211,
+    "size": 1392
+  },
+  "third_party/doomgeneric/doomgeneric/i_endoom.c": {
+    "mtimeMs": 1775836498446.9255,
+    "size": 2198
+  },
+  "third_party/doomgeneric/doomgeneric/i_endoom.h": {
+    "mtimeMs": 1775836498450.4258,
+    "size": 840
+  },
+  "third_party/doomgeneric/doomgeneric/i_input.c": {
+    "mtimeMs": 1775836498452.9258,
+    "size": 8316
+  },
+  "third_party/doomgeneric/doomgeneric/i_joystick.c": {
+    "mtimeMs": 1775836498456.4363,
+    "size": 8374
+  },
+  "third_party/doomgeneric/doomgeneric/i_joystick.h": {
+    "mtimeMs": 1775836498459.9365,
+    "size": 2581
+  },
+  "third_party/doomgeneric/doomgeneric/i_scale.c": {
+    "mtimeMs": 1775836498463.4365,
+    "size": 34115
+  },
+  "third_party/doomgeneric/doomgeneric/i_scale.h": {
+    "mtimeMs": 1775836498468.9534,
+    "size": 1659
+  },
+  "third_party/doomgeneric/doomgeneric/i_sdlmusic.c": {
+    "mtimeMs": 1775836498472.4526,
+    "size": 31621
+  },
+  "third_party/doomgeneric/doomgeneric/i_sdlsound.c": {
+    "mtimeMs": 1775836498478.976,
+    "size": 27160
+  },
+  "third_party/doomgeneric/doomgeneric/i_sound.c": {
+    "mtimeMs": 1775836498484.9885,
+    "size": 8771
+  },
+  "third_party/doomgeneric/doomgeneric/i_sound.h": {
+    "mtimeMs": 1775836498488.9922,
+    "size": 5870
+  },
+  "third_party/doomgeneric/doomgeneric/i_swap.h": {
+    "mtimeMs": 1775836498491.9917,
+    "size": 1893
+  },
+  "third_party/doomgeneric/doomgeneric/i_system.c": {
+    "mtimeMs": 1775836498495.0056,
+    "size": 13242
+  },
+  "third_party/doomgeneric/doomgeneric/i_system.h": {
+    "mtimeMs": 1775836498499.5046,
+    "size": 2224
+  },
+  "third_party/doomgeneric/doomgeneric/i_timer.c": {
+    "mtimeMs": 1775836498502.5044,
+    "size": 1700
+  },
+  "third_party/doomgeneric/doomgeneric/i_timer.h": {
+    "mtimeMs": 1775836498505.0134,
+    "size": 1080
+  },
+  "third_party/doomgeneric/doomgeneric/i_video.c": {
+    "mtimeMs": 1775836498507.513,
+    "size": 11730
+  },
+  "third_party/doomgeneric/doomgeneric/i_video.h": {
+    "mtimeMs": 1775836498511.5217,
+    "size": 4978
+  },
+  "third_party/doomgeneric/doomgeneric/Makefile": {
+    "mtimeMs": 1775836498205.0964,
+    "size": 1713
+  },
+  "third_party/doomgeneric/doomgeneric/Makefile.djgpp": {
+    "mtimeMs": 1775836498211.104,
+    "size": 1961
+  },
+  "third_party/doomgeneric/doomgeneric/Makefile.emscripten": {
+    "mtimeMs": 1775836498213.604,
+    "size": 1738
+  },
+  "third_party/doomgeneric/doomgeneric/Makefile.freebsd": {
+    "mtimeMs": 1775836498221.117,
+    "size": 1696
+  },
+  "third_party/doomgeneric/doomgeneric/Makefile.linuxvt": {
+    "mtimeMs": 1775836498223.617,
+    "size": 1646
+  },
+  "third_party/doomgeneric/doomgeneric/Makefile.sdl": {
+    "mtimeMs": 1775836498230.125,
+    "size": 1698
+  },
+  "third_party/doomgeneric/doomgeneric/Makefile.soso": {
+    "mtimeMs": 1775836498236.1328,
+    "size": 1642
+  },
+  "third_party/doomgeneric/doomgeneric/Makefile.sosox": {
+    "mtimeMs": 1775836498241.6414,
+    "size": 1825
+  },
+  "third_party/doomgeneric/doomgeneric/memio.c": {
+    "mtimeMs": 1775836498588.144,
+    "size": 3814
+  },
+  "third_party/doomgeneric/doomgeneric/memio.h": {
+    "mtimeMs": 1775836498592.142,
+    "size": 1244
+  },
+  "third_party/doomgeneric/doomgeneric/mus2mid.c": {
+    "mtimeMs": 1775836498594.6453,
+    "size": 18377
+  },
+  "third_party/doomgeneric/doomgeneric/mus2mid.h": {
+    "mtimeMs": 1775836498598.6504,
+    "size": 175
+  },
+  "third_party/doomgeneric/doomgeneric/m_argv.c": {
+    "mtimeMs": 1775836498529.0454,
+    "size": 5488
+  },
+  "third_party/doomgeneric/doomgeneric/m_argv.h": {
+    "mtimeMs": 1775836498532.0474,
+    "size": 1271
+  },
+  "third_party/doomgeneric/doomgeneric/m_bbox.c": {
+    "mtimeMs": 1775836498534.5483,
+    "size": 1162
+  },
+  "third_party/doomgeneric/doomgeneric/m_bbox.h": {
+    "mtimeMs": 1775836498537.056,
+    "size": 1008
+  },
+  "third_party/doomgeneric/doomgeneric/m_cheat.c": {
+    "mtimeMs": 1775836498539.5645,
+    "size": 2260
+  },
+  "third_party/doomgeneric/doomgeneric/m_cheat.h": {
+    "mtimeMs": 1775836498542.0652,
+    "size": 1339
+  },
+  "third_party/doomgeneric/doomgeneric/m_config.c": {
+    "mtimeMs": 1775841664452.3691,
+    "size": 49096
+  },
+  "third_party/doomgeneric/doomgeneric/m_config.h": {
+    "mtimeMs": 1775841664451.369,
+    "size": 1283
+  },
+  "third_party/doomgeneric/doomgeneric/m_controls.c": {
+    "mtimeMs": 1775836498553.5857,
+    "size": 12940
+  },
+  "third_party/doomgeneric/doomgeneric/m_controls.h": {
+    "mtimeMs": 1775836498557.594,
+    "size": 4093
+  },
+  "third_party/doomgeneric/doomgeneric/m_fixed.c": {
+    "mtimeMs": 1775836498561.0957,
+    "size": 1204
+  },
+  "third_party/doomgeneric/doomgeneric/m_fixed.h": {
+    "mtimeMs": 1775836498563.594,
+    "size": 947
+  },
+  "third_party/doomgeneric/doomgeneric/m_menu.c": {
+    "mtimeMs": 1775836498567.1038,
+    "size": 41428
+  },
+  "third_party/doomgeneric/doomgeneric/m_menu.h": {
+    "mtimeMs": 1775836498572.6062,
+    "size": 1534
+  },
+  "third_party/doomgeneric/doomgeneric/m_misc.c": {
+    "mtimeMs": 1775839972013.8928,
+    "size": 11142
+  },
+  "third_party/doomgeneric/doomgeneric/m_misc.h": {
+    "mtimeMs": 1775836498578.6255,
+    "size": 1847
+  },
+  "third_party/doomgeneric/doomgeneric/m_random.c": {
+    "mtimeMs": 1775836498581.6265,
+    "size": 2467
+  },
+  "third_party/doomgeneric/doomgeneric/m_random.h": {
+    "mtimeMs": 1775836498584.6365,
+    "size": 948
+  },
+  "third_party/doomgeneric/doomgeneric/net_client.h": {
+    "mtimeMs": 1775836498600.65,
+    "size": 1671
+  },
+  "third_party/doomgeneric/doomgeneric/net_dedicated.h": {
+    "mtimeMs": 1775836498603.15,
+    "size": 729
+  },
+  "third_party/doomgeneric/doomgeneric/net_defs.h": {
+    "mtimeMs": 1775836498606.1733,
+    "size": 6164
+  },
+  "third_party/doomgeneric/doomgeneric/net_gui.h": {
+    "mtimeMs": 1775836498609.6821,
+    "size": 859
+  },
+  "third_party/doomgeneric/doomgeneric/net_io.h": {
+    "mtimeMs": 1775836498612.6877,
+    "size": 1287
+  },
+  "third_party/doomgeneric/doomgeneric/net_loop.h": {
+    "mtimeMs": 1775836498615.6982,
+    "size": 848
+  },
+  "third_party/doomgeneric/doomgeneric/net_packet.h": {
+    "mtimeMs": 1775836498618.1982,
+    "size": 1571
+  },
+  "third_party/doomgeneric/doomgeneric/net_query.h": {
+    "mtimeMs": 1775836498621.698,
+    "size": 1559
+  },
+  "third_party/doomgeneric/doomgeneric/net_sdl.h": {
+    "mtimeMs": 1775836498624.2063,
+    "size": 768
+  },
+  "third_party/doomgeneric/doomgeneric/net_server.h": {
+    "mtimeMs": 1775836498626.7139,
+    "size": 1150
+  },
+  "third_party/doomgeneric/doomgeneric/p_ceilng.c": {
+    "mtimeMs": 1775836498629.711,
+    "size": 6377
+  },
+  "third_party/doomgeneric/doomgeneric/p_doors.c": {
+    "mtimeMs": 1775836498633.2117,
+    "size": 17195
+  },
+  "third_party/doomgeneric/doomgeneric/p_enemy.c": {
+    "mtimeMs": 1775836498637.224,
+    "size": 39360
+  },
+  "third_party/doomgeneric/doomgeneric/p_floor.c": {
+    "mtimeMs": 1775836498642.2366,
+    "size": 11836
+  },
+  "third_party/doomgeneric/doomgeneric/p_inter.c": {
+    "mtimeMs": 1775836498647.2883,
+    "size": 19861
+  },
+  "third_party/doomgeneric/doomgeneric/p_inter.h": {
+    "mtimeMs": 1775836498652.7898,
+    "size": 738
+  },
+  "third_party/doomgeneric/doomgeneric/p_lights.c": {
+    "mtimeMs": 1775836498655.8042,
+    "size": 6862
+  },
+  "third_party/doomgeneric/doomgeneric/p_local.h": {
+    "mtimeMs": 1775836498659.8103,
+    "size": 6705
+  },
+  "third_party/doomgeneric/doomgeneric/p_map.c": {
+    "mtimeMs": 1775836498664.322,
+    "size": 33158
+  },
+  "third_party/doomgeneric/doomgeneric/p_maputl.c": {
+    "mtimeMs": 1775836498670.8354,
+    "size": 21060
+  },
+  "third_party/doomgeneric/doomgeneric/p_mobj.c": {
+    "mtimeMs": 1775836498674.8472,
+    "size": 22371
+  },
+  "third_party/doomgeneric/doomgeneric/p_mobj.h": {
+    "mtimeMs": 1775836498679.859,
+    "size": 8956
+  },
+  "third_party/doomgeneric/doomgeneric/p_plats.c": {
+    "mtimeMs": 1775836498684.8704,
+    "size": 6679
+  },
+  "third_party/doomgeneric/doomgeneric/p_pspr.c": {
+    "mtimeMs": 1775836498688.3706,
+    "size": 17796
+  },
+  "third_party/doomgeneric/doomgeneric/p_pspr.h": {
+    "mtimeMs": 1775836498692.3682,
+    "size": 1619
+  },
+  "third_party/doomgeneric/doomgeneric/p_saveg.c": {
+    "mtimeMs": 1775836498695.3835,
+    "size": 38157
+  },
+  "third_party/doomgeneric/doomgeneric/p_saveg.h": {
+    "mtimeMs": 1775836498700.8826,
+    "size": 1631
+  },
+  "third_party/doomgeneric/doomgeneric/p_setup.c": {
+    "mtimeMs": 1775836498703.3828,
+    "size": 19857
+  },
+  "third_party/doomgeneric/doomgeneric/p_setup.h": {
+    "mtimeMs": 1775836498708.9023,
+    "size": 902
+  },
+  "third_party/doomgeneric/doomgeneric/p_sight.c": {
+    "mtimeMs": 1775836498711.9185,
+    "size": 7528
+  },
+  "third_party/doomgeneric/doomgeneric/p_spec.c": {
+    "mtimeMs": 1775836498715.4243,
+    "size": 30740
+  },
+  "third_party/doomgeneric/doomgeneric/p_spec.h": {
+    "mtimeMs": 1775836498721.9314,
+    "size": 10001
+  },
+  "third_party/doomgeneric/doomgeneric/p_switch.c": {
+    "mtimeMs": 1775836498725.9417,
+    "size": 13955
+  },
+  "third_party/doomgeneric/doomgeneric/p_telept.c": {
+    "mtimeMs": 1775836498729.9434,
+    "size": 3001
+  },
+  "third_party/doomgeneric/doomgeneric/p_tick.c": {
+    "mtimeMs": 1775836498732.9417,
+    "size": 2950
+  },
+  "third_party/doomgeneric/doomgeneric/p_tick.h": {
+    "mtimeMs": 1775836498735.9556,
+    "size": 830
+  },
+  "third_party/doomgeneric/doomgeneric/p_user.c": {
+    "mtimeMs": 1775836498738.9707,
+    "size": 8530
+  },
+  "third_party/doomgeneric/doomgeneric/r_bsp.c": {
+    "mtimeMs": 1775836498741.9668,
+    "size": 11601
+  },
+  "third_party/doomgeneric/doomgeneric/r_bsp.h": {
+    "mtimeMs": 1775836498746.494,
+    "size": 1430
+  },
+  "third_party/doomgeneric/doomgeneric/r_data.c": {
+    "mtimeMs": 1775836498749.4927,
+    "size": 21002
+  },
+  "third_party/doomgeneric/doomgeneric/r_data.h": {
+    "mtimeMs": 1775836498753.492,
+    "size": 1311
+  },
+  "third_party/doomgeneric/doomgeneric/r_defs.h": {
+    "mtimeMs": 1775836498757.009,
+    "size": 8587
+  },
+  "third_party/doomgeneric/doomgeneric/r_draw.c": {
+    "mtimeMs": 1775836498761.0093,
+    "size": 22699
+  },
+  "third_party/doomgeneric/doomgeneric/r_draw.h": {
+    "mtimeMs": 1775836498767.0237,
+    "size": 2282
+  },
+  "third_party/doomgeneric/doomgeneric/r_local.h": {
+    "mtimeMs": 1775836498771.0242,
+    "size": 1185
+  },
+  "third_party/doomgeneric/doomgeneric/r_main.c": {
+    "mtimeMs": 1775836498773.526,
+    "size": 16422
+  },
+  "third_party/doomgeneric/doomgeneric/r_main.h": {
+    "mtimeMs": 1775836498778.5571,
+    "size": 3088
+  },
+  "third_party/doomgeneric/doomgeneric/r_plane.c": {
+    "mtimeMs": 1775836498781.5562,
+    "size": 8606
+  },
+  "third_party/doomgeneric/doomgeneric/r_plane.h": {
+    "mtimeMs": 1775836498785.5688,
+    "size": 1507
+  },
+  "third_party/doomgeneric/doomgeneric/r_segs.c": {
+    "mtimeMs": 1775836498788.0735,
+    "size": 17633
+  },
+  "third_party/doomgeneric/doomgeneric/r_segs.h": {
+    "mtimeMs": 1775836498792.5735,
+    "size": 813
+  },
+  "third_party/doomgeneric/doomgeneric/r_sky.c": {
+    "mtimeMs": 1775836498795.0872,
+    "size": 1250
+  },
+  "third_party/doomgeneric/doomgeneric/r_sky.h": {
+    "mtimeMs": 1775836498798.0923,
+    "size": 968
+  },
+  "third_party/doomgeneric/doomgeneric/r_state.h": {
+    "mtimeMs": 1775836498800.5964,
+    "size": 2475
+  },
+  "third_party/doomgeneric/doomgeneric/r_things.c": {
+    "mtimeMs": 1775836498803.5942,
+    "size": 21568
+  },
+  "third_party/doomgeneric/doomgeneric/r_things.h": {
+    "mtimeMs": 1775836498808.6138,
+    "size": 1616
+  },
+  "third_party/doomgeneric/doomgeneric/sha1.c": {
+    "mtimeMs": 1775836498820.135,
+    "size": 8960
+  },
+  "third_party/doomgeneric/doomgeneric/sha1.h": {
+    "mtimeMs": 1775836498824.6387,
+    "size": 1214
+  },
+  "third_party/doomgeneric/doomgeneric/sounds.c": {
+    "mtimeMs": 1775836498827.1438,
+    "size": 5342
+  },
+  "third_party/doomgeneric/doomgeneric/sounds.h": {
+    "mtimeMs": 1775836498830.6445,
+    "size": 4030
+  },
+  "third_party/doomgeneric/doomgeneric/statdump.c": {
+    "mtimeMs": 1775836498850.7026,
+    "size": 8808
+  },
+  "third_party/doomgeneric/doomgeneric/statdump.h": {
+    "mtimeMs": 1775836498854.7114,
+    "size": 702
+  },
+  "third_party/doomgeneric/doomgeneric/st_lib.c": {
+    "mtimeMs": 1775836498833.6453,
+    "size": 4975
+  },
+  "third_party/doomgeneric/doomgeneric/st_lib.h": {
+    "mtimeMs": 1775836498837.6602,
+    "size": 3529
+  },
+  "third_party/doomgeneric/doomgeneric/st_stuff.c": {
+    "mtimeMs": 1775836498842.1729,
+    "size": 31166
+  },
+  "third_party/doomgeneric/doomgeneric/st_stuff.h": {
+    "mtimeMs": 1775836498847.7024,
+    "size": 2046
+  },
+  "third_party/doomgeneric/doomgeneric/s_sound.c": {
+    "mtimeMs": 1775836498812.6248,
+    "size": 15135
+  },
+  "third_party/doomgeneric/doomgeneric/s_sound.h": {
+    "mtimeMs": 1775836498816.6345,
+    "size": 1998
+  },
+  "third_party/doomgeneric/doomgeneric/tables.c": {
+    "mtimeMs": 1775836498857.711,
+    "size": 132469
+  },
+  "third_party/doomgeneric/doomgeneric/tables.h": {
+    "mtimeMs": 1775836498862.2112,
+    "size": 2519
+  },
+  "third_party/doomgeneric/doomgeneric/v_patch.h": {
+    "mtimeMs": 1775836498865.2185,
+    "size": 1520
+  },
+  "third_party/doomgeneric/doomgeneric/v_video.c": {
+    "mtimeMs": 1775841948891.7622,
+    "size": 21890
+  },
+  "third_party/doomgeneric/doomgeneric/v_video.h": {
+    "mtimeMs": 1775836498873.2192,
+    "size": 3106
+  },
+  "third_party/doomgeneric/doomgeneric/wi_stuff.c": {
+    "mtimeMs": 1775836498911.817,
+    "size": 35659
+  },
+  "third_party/doomgeneric/doomgeneric/wi_stuff.h": {
+    "mtimeMs": 1775836498919.8318,
+    "size": 1212
+  },
+  "third_party/doomgeneric/doomgeneric/w_checksum.c": {
+    "mtimeMs": 1775836498877.7444,
+    "size": 2306
+  },
+  "third_party/doomgeneric/doomgeneric/w_checksum.h": {
+    "mtimeMs": 1775836498880.7441,
+    "size": 839
+  },
+  "third_party/doomgeneric/doomgeneric/w_file.c": {
+    "mtimeMs": 1775836498883.2446,
+    "size": 1981
+  },
+  "third_party/doomgeneric/doomgeneric/w_file.h": {
+    "mtimeMs": 1775836498886.7642,
+    "size": 2109
+  },
+  "third_party/doomgeneric/doomgeneric/w_file_stdc.c": {
+    "mtimeMs": 1775836498889.765,
+    "size": 2244
+  },
+  "third_party/doomgeneric/doomgeneric/w_main.c": {
+    "mtimeMs": 1775836498893.2632,
+    "size": 4805
+  },
+  "third_party/doomgeneric/doomgeneric/w_main.h": {
+    "mtimeMs": 1775836498896.779,
+    "size": 767
+  },
+  "third_party/doomgeneric/doomgeneric/w_merge.h": {
+    "mtimeMs": 1775836498899.7793,
+    "size": 1264
+  },
+  "third_party/doomgeneric/doomgeneric/w_wad.c": {
+    "mtimeMs": 1775836498902.7776,
+    "size": 13386
+  },
+  "third_party/doomgeneric/doomgeneric/w_wad.h": {
+    "mtimeMs": 1775836498908.3008,
+    "size": 1684
+  },
+  "third_party/doomgeneric/doomgeneric/z_zone.c": {
+    "mtimeMs": 1775836498923.3308,
+    "size": 10884
+  },
+  "third_party/doomgeneric/doomgeneric/z_zone.h": {
+    "mtimeMs": 1775836498928.3438,
+    "size": 2169
+  },
+  "third_party/doomgeneric/doomgeneric.sln": {
+    "mtimeMs": 1775836498202.0874,
+    "size": 1447
+  },
+  "third_party/doomgeneric/LICENSE": {
+    "mtimeMs": 1775836498188.5784,
+    "size": 18431
+  },
+  "third_party/doomgeneric/README.md": {
+    "mtimeMs": 1775836498198.5876,
+    "size": 2095
+  },
+  "third_party/doomgeneric/README.TXT": {
+    "mtimeMs": 1775836498193.5771,
+    "size": 3956
+  },
+  "third_party/doomgeneric/screenshots/freebsd.png": {
+    "mtimeMs": 1775836498933.3438,
+    "size": 119876
+  },
+  "third_party/doomgeneric/screenshots/sdl.png": {
+    "mtimeMs": 1775836498955.915,
+    "size": 2243101
+  },
+  "third_party/doomgeneric/screenshots/ubuntu.png": {
+    "mtimeMs": 1775836498961.9214,
+    "size": 209026
+  },
+  "third_party/doomgeneric/screenshots/windows.png": {
+    "mtimeMs": 1775836498964.9363,
+    "size": 129001
+  },
+  "todo.txt": {
+    "mtimeMs": 1777735317271.7974,
+    "size": 3644
+  },
+  "tools/embed_audio.c": {
+    "mtimeMs": 1776702049552.0342,
+    "size": 1350
+  },
+  "tools/embed_wads.c": {
+    "mtimeMs": 1775886842304.3286,
+    "size": 6299
+  },
+  "tools/embed_wads.ps1": {
+    "mtimeMs": 1775833868268.1301,
+    "size": 2135
+  },
+  "tools/kernel_load_params.c": {
+    "mtimeMs": 1775845836923.971,
+    "size": 1465
+  },
+  "tools/mkmelonfs.c": {
+    "mtimeMs": 1776787740963.5054,
+    "size": 6495
+  }
+}

@@ -1,0 +1,59 @@
+== MelonScript Built-in Functions ==
+
+OUTPUT
+  print(a, b, ...)   print values separated by spaces + newline
+  write(a, b, ...)   print without trailing newline
+
+TYPE CONVERSION
+  str(x)     convert any value to string
+  int(x)     convert string or bool to integer
+  bool(x)    convert any value to true/false
+
+STRINGS
+  len(s)     length of string s (also works on arrays)
+
+ARRAYS (max 16 elements each)
+  a = [1, 2, 3]   create array literal
+  a[i]            read element at index i
+  a[i] = x        write element at index i
+  len(a)          number of elements
+  push(a, v)      append v to end of array
+  pop(a)          remove and return last element
+  type(a)         returns "array"
+
+MATH
+  abs(n)     absolute value
+  min(a, b)  smaller of two integers
+  max(a, b)  larger of two integers
+
+FILE I/O
+  readfile(path)         read file, return string (nil if not found)
+  writefile(path, data)  write string to file (creates if needed)
+
+NETWORK (HTTP only, requires DHCP)
+  http_get(url)          fetch url, return first 95 chars of body
+                         returns "" on connection failure
+  http_status(url)       fetch url, return HTTP status code (int)
+                         e.g. 200, 404, 301 — returns 0 on failure
+  Note: url must start with http:// and port defaults to 80
+        Response body is truncated to 95 chars (script string limit)
+
+  Example:
+    code = http_status("http://example.com/")
+    if code == 200 then
+      body = http_get("http://example.com/")
+      print(body)
+    end
+
+INFO
+  type(x)    returns "int", "str", "bool", "array", or "nil"
+
+CONTROL
+  exit()     stop script execution
+
+EXAMPLES
+  a = [10, 20, 30]
+  push(a, 40)
+  print(len(a), a[3])
+  writefile("/home/user/x.txt", "hi")
+  print(readfile("/home/user/x.txt"))

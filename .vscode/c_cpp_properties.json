@@ -1,0 +1,29 @@
+{
+    "configurations": [
+        {
+            "name": "MelonOS (WSL GCC)",
+            "includePath": [
+                "${workspaceFolder}/kernel/**",
+                "${workspaceFolder}/third_party/doomgeneric/doomgeneric",
+                "${workspaceFolder}/build"
+            ],
+            "defines": [
+                "MELONOS",
+                "MELONOS_DOOM_ENGINE_LINKED"
+            ],
+            "compilerPath": "/usr/bin/gcc",
+            "compilerArgs": [
+                "-m64",
+                "-ffreestanding",
+                "-fno-pic",
+                "-mno-red-zone",
+                "-mno-mmx",
+                "-mno-sse",
+                "-mno-sse2"
+            ],
+            "cStandard": "c11",
+            "intelliSenseMode": "linux-gcc-x64"
+        }
+    ],
+    "version": 4
+}
