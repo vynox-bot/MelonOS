@@ -89,6 +89,18 @@ A Python-style interpreted scripting language written in C, running inside the k
 
 > Requires: **WSL2** (Ubuntu), `nasm`, `gcc` (x86-64), `qemu-system-x86_64`, GNU `make`
 
+### Option 1 — Recommended (WSL)
+
+Open a WSL terminal in the project root and run:
+
+```bash
+./run.sh
+```
+
+This cleans, builds, and launches MelonOS in QEMU in one step.
+
+### Option 2 — Manual (WSL)
+
 ```bash
 # Inside WSL terminal, from the project root:
 make          # build everything
