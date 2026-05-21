@@ -8,7 +8,11 @@ A from-scratch x86-64 bare-metal operating system with a GUI desktop, custom fil
 
 ## Screenshots
 
-*(Add screenshots of the desktop, terminal, browser, and Doom here)*
+![Desktop](screenshot1.png)
+*MelonOS desktop — window manager, taskbar, desktop icons, DHCP connected*
+
+![Doom](screenshot2.png)
+*Freedoom running inside MelonOS via a native Doom port (doomgeneric)*
 
 ---
 
