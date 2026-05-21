@@ -135,6 +135,8 @@ QEMU launches with:
 ## Package System
 
 MelonOS has a live package registry hosted on Cloudflare Pages + Supabase.  
+Browse and publish packages at **[melonos-pkg-registry.pages.dev](https://melonos-pkg-registry.pages.dev)** — create a free account to publish your own MelonScript libraries.
+
 Install packages from inside the MelonOS terminal:
 
 ```
